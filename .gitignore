@@ -1,0 +1,6 @@
+/spurline
+/spurline.exe
+*.out
+*.svg
+!examples/*.svg
+/dist/
