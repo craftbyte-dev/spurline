@@ -9,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"math"
 	"strings"
 	"text/tabwriter"
 
@@ -34,6 +35,16 @@ func system(override string, fallback units.System) (units.System, error) {
 
 // number writes a plain number to the given decimals, never as -0.
 func number(v float64, decimals int) string { return units.Number(v, decimals) }
+
+// round rounds a value for JSON output.
+func round(v float64, decimals int) float64 {
+	p := math.Pow(10, float64(decimals))
+	r := math.Round(v*p) / p
+	if r == 0 {
+		return 0
+	}
+	return r
+}
 
 // table lines up rows of cells under a header. Lines are trimmed of the padding an empty
 // last cell leaves, so output pastes cleanly into a document.
