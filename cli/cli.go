@@ -210,3 +210,15 @@ func manyFiles(fs *flag.FlagSet, args []string) ([]string, error) {
 		args = args[1:]
 	}
 }
+
+// noFiles reads options for a command that takes no file.
+func noFiles(fs *flag.FlagSet, args []string) error {
+	files, err := manyFiles(fs, args)
+	if err != nil {
+		return err
+	}
+	if len(files) > 0 {
+		return usagef("the %s command takes no file, but was given %s", fs.Name(), strings.Join(files, " "))
+	}
+	return nil
+}

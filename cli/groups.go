@@ -12,7 +12,7 @@ var groups = []struct {
 	commands []string
 }{
 	{"planting", []string{"varieties"}},
-	{"the winery", []string{"must"}},
+	{"the winery", []string{"must", "adjust"}},
 }
 
 // Groups lists the overview's groups and their commands, so tests can hold every command
