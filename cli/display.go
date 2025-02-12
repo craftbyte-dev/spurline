@@ -83,6 +83,21 @@ func writeJSON(e env, doc any) error {
 	return enc.Encode(doc)
 }
 
+// rating writes a 1 to 5 rating as a word.
+func rating(r int) string {
+	switch {
+	case r <= 1:
+		return "poor"
+	case r == 2:
+		return "fair"
+	case r == 3:
+		return "good"
+	case r == 4:
+		return "very good"
+	}
+	return "excellent"
+}
+
 // susceptibility writes a 1 to 5 disease rating as a word.
 func susceptibility(r int) string {
 	return [...]string{"", "slight", "low", "moderate", "high", "very high"}[max(1, min(5, r))]

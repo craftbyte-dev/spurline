@@ -11,7 +11,7 @@ var groups = []struct {
 	name     string
 	commands []string
 }{
-	{"planting", []string{"varieties"}},
+	{"planting", []string{"varieties", "rootstocks"}},
 	{"the winery", []string{"must", "adjust"}},
 }
 
