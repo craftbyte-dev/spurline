@@ -2,6 +2,8 @@ package cli_test
 
 import (
 	"bytes"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -21,6 +23,16 @@ func runWith(stdin string, args ...string) result {
 	var out, errb bytes.Buffer
 	code := cli.Run(args, strings.NewReader(stdin), &out, &errb)
 	return result{code: code, out: out.String(), err: errb.String()}
+}
+
+// writeFile writes a file into a fresh directory and returns its path.
+func writeFile(t *testing.T, name, text string) string {
+	t.Helper()
+	path := filepath.Join(t.TempDir(), name)
+	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return path
 }
 
 func contains(t *testing.T, r result, want ...string) {
