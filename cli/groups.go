@@ -12,7 +12,7 @@ var groups = []struct {
 	commands []string
 }{
 	{"planting", []string{"varieties", "rootstocks"}},
-	{"the season", []string{"climate"}},
+	{"the season", []string{"climate", "stages"}},
 	{"the winery", []string{"must", "adjust"}},
 }
 

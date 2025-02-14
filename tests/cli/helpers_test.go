@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -50,3 +51,14 @@ func code(t *testing.T, r result, want int) {
 		t.Fatalf("exit %d, want %d\nstdout: %s\nstderr: %s", r.code, want, r.out, r.err)
 	}
 }
+
+// two writes a day of the month with two digits.
+func two(n int) string {
+	if n < 10 {
+		return "0" + strconv.Itoa(n)
+	}
+	return strconv.Itoa(n)
+}
+
+// ftoa writes a number for a test file.
+func ftoa(v float64) string { return strconv.FormatFloat(v, 'f', -1, 64) }
