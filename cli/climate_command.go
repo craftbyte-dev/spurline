@@ -4,8 +4,11 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"path/filepath"
+	"time"
 
 	"github.com/craftbyte-dev/spurline/climate"
+	"github.com/craftbyte-dev/spurline/svg"
 	"github.com/craftbyte-dev/spurline/units"
 )
 
@@ -54,6 +57,7 @@ func climateCommand(e env, args []string) error {
 	method := fs.String("method", "average", "count degree days by the average or the sine method")
 	monthly := fs.Bool("monthly", false, "add a table of each month of the season")
 	asJSON := fs.Bool("json", false, "write the indices as JSON")
+	drawing := fs.String("svg", "", "draw the season's heat into this file")
 	us := unitsFlag(fs)
 	files, err := manyFiles(fs, args)
 	if err != nil {
@@ -83,6 +87,11 @@ func climateCommand(e env, args []string) error {
 		return err
 	}
 	from, to := climate.Season(h, *year)
+	if *drawing != "" {
+		if err := writeFile(*drawing, heatChart(r, name, *year, from, to, m)); err != nil {
+			return err
+		}
+	}
 	if *asJSON {
 		return writeJSON(e, map[string]any{
 			"file": name, "season": *year, "latitude": *lat, "method": m.String(),
@@ -145,6 +154,24 @@ func climateCommand(e env, args []string) error {
 		mt.flush()
 	}
 	return nil
+}
+
+// heatChart draws a season's degree days as they gather, against the Winkler bounds.
+func heatChart(r climate.Record, name string, year int, from, to time.Time, m climate.Method) string {
+	var dates []time.Time
+	var sums []float64
+	total := 0.0
+	for _, d := range r.Between(from, to) {
+		total += climate.DegreeDays(d, 10, 0, m)
+		dates = append(dates, d.Date)
+		sums = append(sums, total)
+	}
+	var bands []svg.Band
+	for _, reg := range climate.Regions[1:] {
+		bands = append(bands, svg.Band{Y: reg.From, Label: "Winkler " + reg.Name})
+	}
+	title := fmt.Sprintf("%s: degree days above 10 C, %d", filepath.Base(name), year)
+	return svg.Season(title, "C days", dates, []svg.Series{{Name: "degree days, " + m.String(), Y: sums}}, nil, bands)
 }
 
 // rainText writes a depth of rain in mm, or inches in US units.

@@ -2,6 +2,8 @@ package cli_test
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -76,5 +78,29 @@ func TestClimateMistakes(t *testing.T) {
 		if r.code != c.code || !strings.Contains(r.err, c.want) {
 			t.Fatalf("%v: got %d %q", c.args, r.code, r.err)
 		}
+	}
+}
+
+func TestClimateDrawsTheSeason(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "heat.svg")
+	r := run("climate", "--latitude", "45.2", "--svg", path, carrow)
+	code(t, r, cli.OK)
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := string(b)
+	for _, want := range []string{"carrow-hill-2024.csv: degree days above 10 C, 2024", "Winkler Ib", "Winkler II",
+		"degree days, average", "</svg>"} {
+		if !strings.Contains(doc, want) {
+			t.Fatalf("lacks %q", want)
+		}
+	}
+	if strings.Contains(doc, "Winkler V") {
+		t.Fatal("region V is far past this season")
+	}
+	r = run("climate", "--latitude", "45.2", "--svg", filepath.Join(t.TempDir(), "no", "such", "dir.svg"), carrow)
+	if r.code != cli.Failed || !strings.Contains(r.err, "could not write") {
+		t.Fatalf("got %d %q", r.code, r.err)
 	}
 }
