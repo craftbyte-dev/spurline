@@ -50,6 +50,7 @@ type Row struct {
 	Length    float64 // end post to end post, m
 	Vines     int
 	LinePosts int
+	A, B      Point // the end posts, where the layout knows them
 }
 
 // Layout is a block's planting.
@@ -63,6 +64,8 @@ type Layout struct {
 	EndPosts  int
 	LinePosts int
 	RowMetres float64 // the length of all rows together, m
+	Bearing   float64 // the rows' bearing, degrees clockwise from north
+	Boundary  Polygon // the block's edge
 }
 
 // Density is the vines on each hectare of the planted area.
@@ -128,9 +131,13 @@ func Rectangle(length, width float64, s Spacing, o Options) (Layout, error) {
 		return Layout{}, fmt.Errorf("a block %.0f by %.0f m leaves no row of %g m after its headlands and margins", length, width, MinRow)
 	}
 	n := int(math.Floor(across/s.Row+1e-9)) + 1
-	l := Layout{Spacing: s, Options: o, Gross: length * width}
+	l := Layout{Spacing: s, Options: o, Gross: length * width,
+		Boundary: Polygon{{0, 0}, {width, 0}, {width, length}, {0, length}}}
 	for i := 0; i < n; i++ {
-		l.add(RowOf(rowLen, s, o))
+		r := RowOf(rowLen, s, o)
+		x := o.Margin + float64(i)*s.Row
+		r.A, r.B = Point{x, o.Headland}, Point{x, length - o.Headland}
+		l.add(r)
 	}
 	return l, nil
 }
