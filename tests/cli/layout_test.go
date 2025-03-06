@@ -2,6 +2,8 @@ package cli_test
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -71,5 +73,25 @@ func TestLayoutMistakes(t *testing.T) {
 		if r.code != c.code || !strings.Contains(r.err, c.want) {
 			t.Fatalf("%v: got %d %q", c.args, r.code, r.err)
 		}
+	}
+}
+
+func TestLayoutDrawsThePlan(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "plan.svg")
+	r := run("layout", "--rows", "2.4m", "--vines", "1.2m", "--corners", "0,0 180,0 195,140 20,160", "--bearing", "10", "--svg", path)
+	code(t, r, cli.OK)
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := string(b)
+	for _, want := range []string{"Block plan", "76 rows on a bearing of 10 degrees", "8418 vines, 3425 vines a hectare", "</svg>"} {
+		if !strings.Contains(doc, want) {
+			t.Fatalf("lacks %q", want)
+		}
+	}
+	r = run("layout", "--rows", "2m", "--vines", "1m", "--length", "100m", "--width", "50m", "--svg", filepath.Join(t.TempDir(), "x", "y.svg"))
+	if r.code != cli.Failed {
+		t.Fatalf("got %d", r.code)
 	}
 }

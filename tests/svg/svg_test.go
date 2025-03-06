@@ -161,3 +161,23 @@ func TestSeasonChartWithNothing(t *testing.T) {
 		t.Fatal(doc)
 	}
 }
+
+func TestPlan(t *testing.T) {
+	boundary := [][2]float64{{0, 0}, {180, 0}, {195, 140}, {20, 160}}
+	rows := []svg.PlanRow{{X1: 10, Y1: 6, X2: 30, Y2: 150}, {X1: 12.4, Y1: 6, X2: 32.4, Y2: 150}}
+	doc := svg.Plan("Block 4", boundary, rows, []string{"76 rows", "8418 vines"})
+	wellFormed(t, doc)
+	for _, want := range []string{"Block 4", "<polygon", "<line", ">N<", "50 m", "76 rows", "8418 vines"} {
+		if !strings.Contains(doc, want) {
+			t.Fatalf("lacks %q", want)
+		}
+	}
+	if strings.Count(doc, `stroke="#5a7d2a"`) != 2 {
+		t.Fatal("one line a row")
+	}
+	empty := svg.Plan("none", nil, nil, nil)
+	wellFormed(t, empty)
+	if !strings.Contains(empty, "nothing to draw") {
+		t.Fatal(empty)
+	}
+}

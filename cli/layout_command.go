@@ -6,6 +6,7 @@ import (
 	"math"
 
 	"github.com/craftbyte-dev/spurline/block"
+	"github.com/craftbyte-dev/spurline/svg"
 	"github.com/craftbyte-dev/spurline/units"
 )
 
@@ -108,6 +109,7 @@ func layoutCommand(e env, args []string) error {
 	fs := flags("layout")
 	lf := addLayoutFlags(fs)
 	each := fs.Bool("each", false, "list every row")
+	drawing := fs.String("svg", "", "draw the block's plan into this file")
 	asJSON := fs.Bool("json", false, "write the layout as JSON")
 	us := unitsFlag(fs)
 	if err := noFiles(fs, args); err != nil {
@@ -120,6 +122,11 @@ func layoutCommand(e env, args []string) error {
 	l, err := lf.lay()
 	if err != nil {
 		return err
+	}
+	if *drawing != "" {
+		if err := writeFile(*drawing, planDrawing("Block plan", l, sys)); err != nil {
+			return err
+		}
 	}
 	shortest, longest := math.Inf(1), 0.0
 	for _, r := range l.Rows {
@@ -160,6 +167,23 @@ func layoutCommand(e env, args []string) error {
 		rt.flush()
 	}
 	return nil
+}
+
+// planDrawing draws a layout from above.
+func planDrawing(title string, l block.Layout, sys units.System) string {
+	var boundary [][2]float64
+	for _, p := range l.Boundary {
+		boundary = append(boundary, [2]float64{p.X, p.Y})
+	}
+	rows := make([]svg.PlanRow, 0, len(l.Rows))
+	for _, r := range l.Rows {
+		rows = append(rows, svg.PlanRow{X1: r.A.X, Y1: r.A.Y, X2: r.B.X, Y2: r.B.Y})
+	}
+	notes := []string{
+		fmt.Sprintf("%d rows on a bearing of %s degrees", len(l.Rows), number(l.Bearing, 0)),
+		fmt.Sprintf("%d vines, %s", l.Vines, densityText(sys, l.Density())),
+	}
+	return svg.Plan(title, boundary, rows, notes)
 }
 
 // densityText writes vines a hectare, or an acre in US units.
