@@ -92,6 +92,14 @@ func writeFile(path, content string) error {
 	return nil
 }
 
+// plural writes a count with its noun, adding an s for any count but one.
+func plural(n int, noun string) string {
+	if n == 1 {
+		return "1 " + noun
+	}
+	return fmt.Sprintf("%d %ss", n, noun)
+}
+
 // rating writes a 1 to 5 rating as a word.
 func rating(r int) string {
 	switch {
