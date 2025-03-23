@@ -60,3 +60,16 @@ func TestCommandsAreListed(t *testing.T) {
 		t.Fatalf("got %v", got)
 	}
 }
+
+func TestEveryCommandHasHelp(t *testing.T) {
+	for _, name := range cli.Commands() {
+		r := run("help", name)
+		if r.code != cli.OK || !strings.Contains(r.out, "usage: spurline "+name) {
+			t.Fatalf("%s: got %d %q %q", name, r.code, r.out, r.err)
+		}
+		r = run(name, "--help")
+		if r.code != cli.OK {
+			t.Fatalf("%s --help: got %d", name, r.code)
+		}
+	}
+}

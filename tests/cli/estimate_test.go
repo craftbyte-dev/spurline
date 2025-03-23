@@ -78,7 +78,7 @@ func TestEstimateMistakes(t *testing.T) {
 		{[]string{"estimate", "--vines", "10", "--bunches", "30", "--lag", "x"}, cli.Usage, "--lag"},
 		{[]string{"estimate", "--vines", "10", "--bunches", "30", "--variety", "Concord"}, cli.Usage, "--variety"},
 		{[]string{"estimate", "--vines", "10", "--bunches", "30", "--bunch", "1g", "--area", "x"}, cli.Usage, "--area"},
-		{[]string{"estimate", "--vines", "10", "--bunches", "30", "--bunch", "1g", "--margin", "x"}, cli.Usage, "--margin"},
+		{[]string{"estimate", "--vines", "10", "--bunches", "30", "--bunch", "1g", "--within", "x"}, cli.Usage, "--within"},
 		{[]string{"estimate", "--vines", "0", "--bunches", "30", "--bunch", "100g"}, cli.Failed, "a block of 0 vines"},
 		{[]string{"estimate", "--units", "x", "--bunches", "1"}, cli.Usage, "--units"},
 	} {

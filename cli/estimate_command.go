@@ -19,7 +19,7 @@ func init() {
 	register("estimate", command{
 		summary: "estimate a block's crop from bunch counts on sample vines",
 		usage: "spurline estimate --vines N [--missing %] (--bunches \"n,n,...\" | <counts.csv>)\n" +
-			"       (--bunch g | --lag g | --variety name) [--correction r] [--area A] [--margin %] [--json]",
+			"       (--bunch g | --lag g | --variety name) [--correction r] [--area A] [--within %] [--json]",
 		run: estimateCommand,
 	})
 	examples["estimate"] = `spurline estimate --vines 8159 --missing 2% --lag 44g --area 2.05ha examples/carrow-bunch-counts.csv`
@@ -90,7 +90,7 @@ func estimateCommand(e env, args []string) error {
 	name := fs.String("variety", "", "a variety, for its usual bunch weight")
 	corr := fs.Float64("correction", 1, "the block's past ratio of crop picked to crop estimated")
 	area := fs.String("area", "", "the block's planted area, for a yield")
-	margin := fs.String("margin", "10%", "the margin the estimate should come within")
+	within := fs.String("within", "10%", "the margin the estimate should come within")
 	asJSON := fs.Bool("json", false, "write the estimate as JSON")
 	us := unitsFlag(fs)
 	files, err := manyFiles(fs, args)
@@ -165,7 +165,7 @@ func estimateCommand(e env, args []string) error {
 			return usagef("--area: %v", err)
 		}
 	}
-	want, err := percent("margin", *margin)
+	want, err := percent("within", *within)
 	if err != nil {
 		return err
 	}

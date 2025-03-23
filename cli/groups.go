@@ -13,7 +13,7 @@ var groups = []struct {
 }{
 	{"planting", []string{"varieties", "rootstocks", "layout", "rows", "trellis", "bill"}},
 	{"the season", []string{"climate", "stages"}},
-	{"the vines", []string{"prune", "canopy", "quadrat", "estimate"}},
+	{"the vines", []string{"prune", "canopy", "quadrat", "sample", "estimate"}},
 	{"the winery", []string{"must", "adjust"}},
 }
 
