@@ -4,9 +4,12 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"path/filepath"
+	"time"
 
 	"github.com/craftbyte-dev/spurline/must"
 	"github.com/craftbyte-dev/spurline/ripeness"
+	"github.com/craftbyte-dev/spurline/svg"
 )
 
 func init() {
@@ -43,6 +46,24 @@ func cell(v float64, decimals int) string {
 	return number(v, decimals)
 }
 
+// ripenessDrawing draws a log's sugar and acid above its sugar a berry.
+func ripenessDrawing(lg ripeness.Log, name string, goal must.Sugar, marks []svg.Mark) string {
+	var dates []time.Time
+	var bx, ta, spb []float64
+	for _, s := range lg.Samples {
+		dates = append(dates, s.Date)
+		bx = append(bx, s.Brix)
+		ta = append(ta, s.Acid)
+		spb = append(spb, s.SugarPerBerry())
+	}
+	panels := []svg.SeasonPanel{
+		{YLabel: "Brix and acid, g/L", Series: []svg.Series{{Name: "Brix", Y: bx}, {Name: "acid", Y: ta}},
+			Bands: []svg.Band{{Y: goal.Brix, Label: "target " + goal.Write(must.Brix)}}},
+		{YLabel: "sugar a berry, mg", Series: []svg.Series{{Name: "sugar a berry", Y: spb}}},
+	}
+	return svg.Stack(filepath.Base(name)+": ripening", dates, panels, marks)
+}
+
 // cellUnit writes a figure with its unit, or a dash when it was not taken.
 func cellUnit(v float64, decimals int, unit string) string {
 	if c := cell(v, decimals); c != "-" {
@@ -58,6 +79,7 @@ func ripenessCommand(e env, args []string) error {
 	style := fs.String("style", "", "a wine style, to set the picking window after sugar loading stops")
 	fit := fs.Int("fit", 3, "the latest samples a trend is fitted through")
 	asJSON := fs.Bool("json", false, "write the figures as JSON")
+	drawing := fs.String("svg", "", "draw the log into this file")
 	files, err := manyFiles(fs, args)
 	if err != nil {
 		return err
@@ -81,6 +103,19 @@ func ripenessCommand(e env, args []string) error {
 	}
 	sugar, sugarErr := lg.Fit(*fit, func(s ripeness.Sample) float64 { return s.Brix })
 	plateau, plateaued := lg.Plateau(0.02)
+	if *drawing != "" {
+		var marks []svg.Mark
+		if plateaued {
+			marks = append(marks, svg.Mark{Date: plateau.Date, Label: "loading stops"})
+			if *style != "" {
+				a, b := st.Window(plateau.Date)
+				marks = append(marks, svg.Mark{Date: a, Label: st.Name + " from"}, svg.Mark{Date: b, Label: "to"})
+			}
+		}
+		if err := writeFile(*drawing, ripenessDrawing(lg, name, goal, marks)); err != nil {
+			return err
+		}
+	}
 	if *asJSON {
 		doc := map[string]any{"file": name, "samples": len(lg.Samples), "last_brix": lg.Last().Brix}
 		if sugarErr == nil {

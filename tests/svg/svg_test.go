@@ -181,3 +181,25 @@ func TestPlan(t *testing.T) {
 		t.Fatal(empty)
 	}
 }
+
+func TestStackBreaksLinesAtGaps(t *testing.T) {
+	ds := dates("2024-08-26", 4)
+	panels := []svg.SeasonPanel{
+		{YLabel: "a", Series: []svg.Series{{Name: "brix", Y: []float64{15, 18, math.NaN(), 22}}}},
+		{YLabel: "b", Series: []svg.Series{{Name: "mg", Y: []float64{150, 190, 230, 250}}}, Bands: []svg.Band{{Y: 260, Label: "top"}}},
+	}
+	doc := svg.Stack("two", ds, panels, []svg.Mark{{Date: ds[2], Label: "plateau"}})
+	wellFormed(t, doc)
+	// the first series breaks at its gap into two lines; the second is one
+	if strings.Count(doc, "<polyline") != 3 {
+		t.Fatalf("lines: %d", strings.Count(doc, "<polyline"))
+	}
+	if strings.Count(doc, "<circle") != 7 || strings.Count(doc, "plateau") != 2 || !strings.Contains(doc, ">top<") {
+		t.Fatal(doc)
+	}
+	if !strings.Contains(svg.Stack("none", ds, nil, nil), "nothing to draw") {
+		t.Fatal("no panels")
+	}
+	flat := svg.Stack("flat", ds, []svg.SeasonPanel{{Series: []svg.Series{{Y: []float64{5, 5, 5, 5}}}}}, nil)
+	wellFormed(t, flat)
+}

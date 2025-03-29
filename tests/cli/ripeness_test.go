@@ -2,6 +2,8 @@ package cli_test
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -69,5 +71,26 @@ func TestRipenessMistakes(t *testing.T) {
 		if r.code != c.code || !strings.Contains(r.err, c.want) {
 			t.Fatalf("%v: got %d %q", c.args, r.code, r.err)
 		}
+	}
+}
+
+func TestRipenessDrawing(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "ripe.svg")
+	r := run("ripeness", "--style", "neutral", "--svg", path, ripe)
+	code(t, r, cli.OK)
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := string(b)
+	for _, want := range []string{"carrow-ripeness-2024.csv: ripening", "Brix and acid, g/L", "sugar a berry, mg",
+		"target 23.5 Brix", "loading stops", "neutral from", "<circle"} {
+		if !strings.Contains(doc, want) {
+			t.Fatalf("lacks %q", want)
+		}
+	}
+	r = run("ripeness", "--svg", filepath.Join(t.TempDir(), "x", "y.svg"), ripe)
+	if r.code != cli.Failed {
+		t.Fatalf("got %d", r.code)
 	}
 }
