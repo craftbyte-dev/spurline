@@ -19,15 +19,6 @@ func init() {
 	examples["irrigate"] = `spurline irrigate --latitude 45.2 --rows 2.4m --vines 1.2m --height 1.1m --width 0.45m --from 2024-07-15 --to 2024-07-21 --deficit 70% examples/carrow-hill-2024.csv`
 }
 
-// effectiveRain is the share of a day's rain over the first few millimetres that reaches
-// the roots: light showers wet the leaves and the dust and are gone.
-func effectiveRain(mm float64) float64 {
-	if math.IsNaN(mm) {
-		return 0
-	}
-	return math.Max(0, mm-2) * 0.8
-}
-
 func irrigateCommand(e env, args []string) error {
 	fs := flags("irrigate")
 	lat := fs.Float64("latitude", math.NaN(), "the vineyard's latitude, degrees, south negative")
@@ -115,7 +106,7 @@ func irrigateCommand(e env, args []string) error {
 			return err
 		}
 		sumUse += n.ETc
-		sumRain += effectiveRain(day.Rain)
+		sumRain += water.Effective(day.Rain)
 		sumGive += n.Given
 		sumVine += n.PerVine
 		t.row(day.Date.Format("2 Jan"), depth(sys, et0), number(n.Kc, 2), depth(sys, n.ETc), depth(sys, day.Rain),
