@@ -124,3 +124,10 @@ func effectiveRain(mm float64) float64 {
 
 // Effective is the share of a day's rain that reaches the roots, mm.
 func Effective(mm float64) float64 { return effectiveRain(mm) }
+
+// Textures are the water each soil texture holds between field capacity and wilting, mm
+// for each metre of soil.
+var Textures = map[string]float64{
+	"sand": 70, "loamy sand": 100, "sandy loam": 130, "loam": 170, "silt loam": 200,
+	"clay loam": 180, "silty clay": 170, "clay": 160,
+}
