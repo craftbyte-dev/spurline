@@ -11,6 +11,7 @@ import (
 	"io"
 	"math"
 	"os"
+	"strconv"
 	"strings"
 	"text/tabwriter"
 
@@ -90,6 +91,26 @@ func writeFile(path, content string) error {
 		return fmt.Errorf("could not write %s: %w", path, err)
 	}
 	return nil
+}
+
+// difference reads a difference of temperatures, such as 0.5C or 1F, in C: a degree
+// Fahrenheit is five ninths of one Celsius, with no offset.
+func difference(name, text string) (float64, error) {
+	t := strings.ToUpper(strings.TrimSpace(text))
+	scale := 1.0
+	switch {
+	case strings.HasSuffix(t, "F"):
+		scale, t = 5.0/9, strings.TrimSuffix(t, "F")
+	case strings.HasSuffix(t, "C"), strings.HasSuffix(t, "K"):
+		t = t[:len(t)-1]
+	default:
+		return 0, usagef("--%s: %q needs a unit, C or F", name, text)
+	}
+	v, err := strconv.ParseFloat(strings.TrimSpace(t), 64)
+	if err != nil {
+		return 0, usagef("--%s: %q is not a number of degrees", name, text)
+	}
+	return v * scale, nil
 }
 
 // plural writes a count with its noun, adding an s for any count but one.
