@@ -14,7 +14,7 @@ var groups = []struct {
 	{"planting", []string{"varieties", "rootstocks", "soil", "layout", "rows", "trellis", "bill"}},
 	{"the season", []string{"climate", "stages", "frost", "irrigate", "balance"}},
 	{"the vines", []string{"prune", "canopy", "quadrat", "sample", "estimate", "ripeness"}},
-	{"spraying", []string{"calibrate"}},
+	{"spraying", []string{"calibrate", "dose"}},
 	{"the winery", []string{"must", "adjust"}},
 }
 
