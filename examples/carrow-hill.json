@@ -1,0 +1,581 @@
+{
+  "name": "Carrow Hill",
+  "latitude": 45.2,
+  "elevation_m": 180,
+  "weather": "carrow-hill-2024.csv",
+  "blocks": [
+    {
+      "id": "B1",
+      "name": "Top Chardonnay",
+      "variety": "Chardonnay",
+      "clone": "76",
+      "rootstock": "101-14 Mgt",
+      "planted": 2006,
+      "rows": 38,
+      "vines": 7258,
+      "area_ha": 1.9,
+      "row_spacing_m": 2.5,
+      "vine_spacing_m": 1.0,
+      "trellis": "VSP",
+      "bearing": 0,
+      "sprays": [
+        {
+          "date": "2024-05-08",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-05-22",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-03",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-12",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-26",
+          "product": "Quinoxyfen",
+          "rate": 0.25,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-08",
+          "product": "Mandipropamid",
+          "rate": 0.6,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-20",
+          "product": "Sulfur",
+          "rate": 5.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-30",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-10",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-24",
+          "product": "Boscalid",
+          "rate": 1.2,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-09-10",
+          "product": "Fenhexamid",
+          "rate": 1.0,
+          "water_l_ha": 300
+        }
+      ],
+      "estimates": [
+        {
+          "date": "2024-08-06",
+          "tonnes": 15.8
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-09-30",
+          "tonnes": 14.6,
+          "brix": 22.4,
+          "acid": 8.1,
+          "ph": 3.21,
+          "buyer": "estate"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Long Pinot",
+      "variety": "Pinot noir",
+      "clone": "777",
+      "rootstock": "101-14 Mgt",
+      "planted": 2009,
+      "rows": 41,
+      "vines": 8159,
+      "area_ha": 2.05,
+      "row_spacing_m": 2.5,
+      "vine_spacing_m": 1.0,
+      "trellis": "VSP",
+      "bearing": 0,
+      "corners": [
+        [
+          0,
+          0
+        ],
+        [
+          105,
+          0
+        ],
+        [
+          105,
+          212
+        ],
+        [
+          0,
+          212
+        ]
+      ],
+      "sprays": [
+        {
+          "date": "2024-05-08",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-05-22",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-03",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-12",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-26",
+          "product": "Quinoxyfen",
+          "rate": 0.25,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-08",
+          "product": "Mandipropamid",
+          "rate": 0.6,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-20",
+          "product": "Sulfur",
+          "rate": 5.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-30",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-10",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-24",
+          "product": "Boscalid",
+          "rate": 1.2,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-09-10",
+          "product": "Fenhexamid",
+          "rate": 1.0,
+          "water_l_ha": 300
+        }
+      ],
+      "estimates": [
+        {
+          "date": "2024-08-05",
+          "tonnes": 17.2
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-10-04",
+          "tonnes": 9.1,
+          "brix": 23.7,
+          "acid": 6.3,
+          "ph": 3.39,
+          "buyer": "estate"
+        },
+        {
+          "date": "2024-10-07",
+          "tonnes": 7.2,
+          "brix": 24.1,
+          "acid": 6.1,
+          "ph": 3.42,
+          "buyer": "estate"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Pommard slope",
+      "variety": "Pinot noir",
+      "clone": "Pommard",
+      "rootstock": "3309C",
+      "planted": 2014,
+      "rows": 30,
+      "vines": 6420,
+      "area_ha": 1.35,
+      "row_spacing_m": 2.1,
+      "vine_spacing_m": 0.9,
+      "trellis": "VSP",
+      "bearing": 15,
+      "sprays": [
+        {
+          "date": "2024-05-08",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-05-22",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-03",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-12",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-26",
+          "product": "Quinoxyfen",
+          "rate": 0.25,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-08",
+          "product": "Mandipropamid",
+          "rate": 0.6,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-20",
+          "product": "Sulfur",
+          "rate": 5.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-30",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-10",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-24",
+          "product": "Boscalid",
+          "rate": 1.2,
+          "water_l_ha": 300
+        }
+      ],
+      "estimates": [
+        {
+          "date": "2024-08-05",
+          "tonnes": 9.4
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-10-09",
+          "tonnes": 8.7,
+          "brix": 24.4,
+          "acid": 6.0,
+          "ph": 3.45,
+          "buyer": "estate"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "Riesling bench",
+      "variety": "Riesling",
+      "clone": "49",
+      "rootstock": "SO4",
+      "planted": 2011,
+      "rows": 26,
+      "vines": 4290,
+      "area_ha": 1.2,
+      "row_spacing_m": 2.7,
+      "vine_spacing_m": 1.1,
+      "trellis": "Scott Henry",
+      "bearing": 0,
+      "sprays": [
+        {
+          "date": "2024-05-08",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-05-22",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-03",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-12",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-26",
+          "product": "Quinoxyfen",
+          "rate": 0.25,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-08",
+          "product": "Mandipropamid",
+          "rate": 0.6,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-20",
+          "product": "Sulfur",
+          "rate": 5.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-30",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-10",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-24",
+          "product": "Boscalid",
+          "rate": 1.2,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-09-10",
+          "product": "Fenhexamid",
+          "rate": 1.0,
+          "water_l_ha": 300
+        }
+      ],
+      "estimates": [
+        {
+          "date": "2024-08-07",
+          "tonnes": 10.5
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-10-15",
+          "tonnes": 11.3,
+          "brix": 21.6,
+          "acid": 9.4,
+          "ph": 3.02,
+          "buyer": "Ashgrove Cellars"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "Gris corner",
+      "variety": "Pinot gris",
+      "clone": "152",
+      "rootstock": "Riparia Gloire",
+      "planted": 2018,
+      "rows": 18,
+      "vines": 3060,
+      "area_ha": 0.82,
+      "row_spacing_m": 2.5,
+      "vine_spacing_m": 1.0,
+      "trellis": "VSP",
+      "bearing": 0,
+      "sprays": [
+        {
+          "date": "2024-05-08",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-05-22",
+          "product": "Sulfur",
+          "rate": 4.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-03",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-12",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-06-26",
+          "product": "Quinoxyfen",
+          "rate": 0.25,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-08",
+          "product": "Mandipropamid",
+          "rate": 0.6,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-20",
+          "product": "Sulfur",
+          "rate": 5.0,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-07-30",
+          "product": "Copper hydroxide",
+          "rate": 1.5,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-10",
+          "product": "Myclobutanil",
+          "rate": 0.3,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-08-24",
+          "product": "Boscalid",
+          "rate": 1.2,
+          "water_l_ha": 300
+        },
+        {
+          "date": "2024-09-10",
+          "product": "Fenhexamid",
+          "rate": 1.0,
+          "water_l_ha": 300
+        }
+      ],
+      "estimates": [
+        {
+          "date": "2024-08-06",
+          "tonnes": 7.9
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-09-26",
+          "tonnes": 7.4,
+          "brix": 22.9,
+          "acid": 6.4,
+          "ph": 3.36,
+          "buyer": "Ashgrove Cellars"
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "Sulfur",
+      "frac": "M02",
+      "target": "powdery",
+      "phi_days": 1,
+      "rei_hours": 24,
+      "unit": "kg"
+    },
+    {
+      "name": "Copper hydroxide",
+      "frac": "M01",
+      "target": "downy",
+      "phi_days": 14,
+      "rei_hours": 48,
+      "unit": "kg"
+    },
+    {
+      "name": "Myclobutanil",
+      "frac": "3",
+      "target": "powdery",
+      "phi_days": 14,
+      "rei_hours": 24,
+      "unit": "l"
+    },
+    {
+      "name": "Quinoxyfen",
+      "frac": "13",
+      "target": "powdery",
+      "phi_days": 21,
+      "rei_hours": 12,
+      "unit": "l"
+    },
+    {
+      "name": "Mandipropamid",
+      "frac": "40",
+      "target": "downy",
+      "phi_days": 14,
+      "rei_hours": 12,
+      "unit": "l"
+    },
+    {
+      "name": "Boscalid",
+      "frac": "7",
+      "target": "botrytis",
+      "phi_days": 14,
+      "rei_hours": 12,
+      "unit": "kg"
+    },
+    {
+      "name": "Fenhexamid",
+      "frac": "17",
+      "target": "botrytis",
+      "phi_days": 1,
+      "rei_hours": 12,
+      "unit": "kg"
+    }
+  ]
+}
