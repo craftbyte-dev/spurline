@@ -14,7 +14,7 @@ func TestInfoOfTheExample(t *testing.T) {
 	r := run("info", record)
 	code(t, r, cli.OK)
 	contains(t, r, "Carrow Hill, ../../examples/carrow-hill.json", "elevation       180 m", "blocks          5",
-		"planted         7.32 ha", "vines           29187, 3987 vines a hectare", "planted from    2006 to 2018",
+		"planted         7.32 ha", "vines           28747, 3927 vines a hectare", "planted from    2006 to 2018",
 		"picked in 2024  58.3 t, 8.0 t/ha on the blocks picked", "Pinot noir  3.40 ha  46%")
 	r = run("info", "--units", "us", record)
 	code(t, r, cli.OK)
