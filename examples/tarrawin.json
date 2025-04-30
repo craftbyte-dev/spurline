@@ -1,0 +1,188 @@
+{
+  "name": "Tarrawin",
+  "latitude": -34.6,
+  "elevation_m": 95,
+  "weather": "tarrawin-2024.csv",
+  "blocks": [
+    {
+      "id": "S1",
+      "name": "Creek Shiraz",
+      "variety": "Shiraz",
+      "clone": "1654",
+      "rootstock": "Ramsey",
+      "planted": 1999,
+      "rows": 60,
+      "vines": 9480,
+      "area_ha": 5.1,
+      "row_spacing_m": 3.0,
+      "vine_spacing_m": 1.8,
+      "trellis": "High wire",
+      "bearing": 160,
+      "sprays": [
+        {
+          "date": "2023-10-20",
+          "product": "Sulfur",
+          "rate": 3,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2023-11-10",
+          "product": "Sulfur",
+          "rate": 3,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2023-12-01",
+          "product": "Trifloxystrobin",
+          "rate": 0.15,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2023-12-22",
+          "product": "Sulfur",
+          "rate": 4,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2024-01-12",
+          "product": "Copper oxychloride",
+          "rate": 2,
+          "water_l_ha": 500
+        }
+      ],
+      "estimates": [
+        {
+          "date": "2024-01-15",
+          "tonnes": 52
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-03-04",
+          "tonnes": 49.5,
+          "brix": 25.1,
+          "acid": 5.9,
+          "ph": 3.62,
+          "buyer": "Bellbird Wines"
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "name": "Old bush Grenache",
+      "variety": "Grenache",
+      "rootstock": "own roots",
+      "planted": 1962,
+      "rows": 30,
+      "vines": 3400,
+      "area_ha": 2.6,
+      "row_spacing_m": 3.0,
+      "vine_spacing_m": 2.4,
+      "trellis": "Bush",
+      "sprays": [
+        {
+          "date": "2023-10-28",
+          "product": "Sulfur",
+          "rate": 3,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2023-11-25",
+          "product": "Sulfur",
+          "rate": 3,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2023-12-28",
+          "product": "Sulfur",
+          "rate": 4,
+          "water_l_ha": 500
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-03-20",
+          "tonnes": 9.8,
+          "buyer": "Bellbird Wines"
+        }
+      ],
+      "notes": "dry grown; the pick was not sampled"
+    },
+    {
+      "id": "M1",
+      "name": "New Mourvedre",
+      "variety": "Mataro",
+      "rootstock": "1103 Paulsen",
+      "planted": 2021,
+      "rows": 40,
+      "vines": 6060,
+      "area_ha": 3.0,
+      "row_spacing_m": 2.75,
+      "vine_spacing_m": 1.6,
+      "trellis": "Cordon",
+      "bearing": 160,
+      "sprays": [
+        {
+          "date": "2023-10-25",
+          "product": "Sulfur",
+          "rate": 3,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2023-11-20",
+          "product": "Copper oxychloride",
+          "rate": 2,
+          "water_l_ha": 500
+        },
+        {
+          "date": "2023-12-15",
+          "product": "Sulfur",
+          "rate": 3,
+          "water_l_ha": 500
+        }
+      ],
+      "estimates": [
+        {
+          "date": "2024-01-20",
+          "tonnes": 14
+        }
+      ],
+      "harvests": [
+        {
+          "date": "2024-03-28",
+          "tonnes": 15.6,
+          "brix": 24.3,
+          "acid": 6.2,
+          "ph": 3.55,
+          "buyer": "Bellbird Wines"
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "Sulfur",
+      "frac": "M02",
+      "target": "powdery",
+      "phi_days": 1,
+      "rei_hours": 24,
+      "unit": "kg"
+    },
+    {
+      "name": "Trifloxystrobin",
+      "frac": "11",
+      "target": "powdery",
+      "phi_days": 35,
+      "rei_hours": 12,
+      "unit": "kg"
+    },
+    {
+      "name": "Copper oxychloride",
+      "frac": "M01",
+      "target": "downy",
+      "phi_days": 7,
+      "rei_hours": 48,
+      "unit": "kg"
+    }
+  ]
+}
