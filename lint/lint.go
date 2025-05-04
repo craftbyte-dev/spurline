@@ -55,6 +55,7 @@ var Rules = []Rule{
 	{"row-width", "a trellis too wide for the rows it is built in", rowWidth},
 	{"first-crop", "a harvest before the vines could bear, or before they were planted", firstCrop},
 	{"harvest-figures", "a harvest without its sugar reading, or with figures that do not fit", harvestFigures},
+	{"pre-harvest", "a pick inside a spray's pre harvest interval", preHarvest},
 }
 
 // Run runs every rule and returns the findings, the worst first, then by block.
@@ -175,6 +176,21 @@ func harvestFigures(v vineyard.Vineyard) []Finding {
 			if per := years[y] / b.Area; per > MaxYield || math.IsInf(per, 0) {
 				out = append(out, Finding{b.ID, "harvest-figures", Warning, fmt.Sprintf(
 					"%.1f t/ha in %d is more than vines give for wine; check the tonnes and the area", per, y)})
+			}
+		}
+	}
+	return out
+}
+
+func preHarvest(v vineyard.Vineyard) []Finding {
+	var out []Finding
+	for _, b := range v.Blocks {
+		for _, h := range b.Harvests {
+			for _, hold := range v.PickHolds(b, h.Date.Time) {
+				gap := int(h.Date.Sub(hold.Spray.Date.Time).Hours() / 24)
+				out = append(out, Finding{b.ID, "pre-harvest", Error, fmt.Sprintf(
+					"picked on %s, %d days after %s on %s, inside its %d day interval",
+					h.Date.Format("2006-01-02"), gap, hold.Product.Name, hold.Spray.Date.Format("2006-01-02"), hold.Product.PHI)})
 			}
 		}
 	}

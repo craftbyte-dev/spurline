@@ -88,10 +88,10 @@ jobs:
       - name: build
         run: go build -o spurline ./cmd/spurline
       - name: every record reads and lints
-        # Tarrawin keeps one note on purpose: an old bush block picked without a sugar reading
+        # Tarrawin keeps one fault on purpose: a strobilurin sprayed inside its interval before the pick
         run: |
-          ./spurline lint examples/carrow-hill.json examples/tarrawin.json
-          set +e; ./spurline lint --strict examples/tarrawin.json; code=$?; set -e
+          ./spurline lint examples/carrow-hill.json
+          set +e; ./spurline lint examples/tarrawin.json; code=$?; set -e
           test "$code" -eq 3
           ./spurline info examples/carrow-hill.json
           ./spurline list --sort yield examples/carrow-hill.json

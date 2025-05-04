@@ -48,6 +48,12 @@
           "product": "Copper oxychloride",
           "rate": 2,
           "water_l_ha": 500
+        },
+        {
+          "date": "2024-02-10",
+          "product": "Trifloxystrobin",
+          "rate": 0.15,
+          "water_l_ha": 500
         }
       ],
       "estimates": [

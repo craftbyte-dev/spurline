@@ -57,6 +57,8 @@ func TestEachRuleFindsItsFault(t *testing.T) {
 		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].Brix = 12 }, "harvest-figures", lint.Warning, "too green"},
 		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].PH = 4.5 }, "harvest-figures", lint.Warning, "a juice pH of 4.50"},
 		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].Tonnes = 60 }, "harvest-figures", lint.Warning, "t/ha in 2024 is more than"},
+		{func(v *vineyard.Vineyard) { v.Blocks[0].Harvests[0].Date = v.Blocks[0].Sprays[9].Date }, "pre-harvest", lint.Error,
+			"0 days after Boscalid on 2024-08-24, inside its 14 day interval"},
 	}
 	for _, c := range cases {
 		v := load(t)
