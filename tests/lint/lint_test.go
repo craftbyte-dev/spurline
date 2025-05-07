@@ -59,6 +59,13 @@ func TestEachRuleFindsItsFault(t *testing.T) {
 		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].Tonnes = 60 }, "harvest-figures", lint.Warning, "t/ha in 2024 is more than"},
 		{func(v *vineyard.Vineyard) { v.Blocks[0].Harvests[0].Date = v.Blocks[0].Sprays[9].Date }, "pre-harvest", lint.Error,
 			"0 days after Boscalid on 2024-08-24, inside its 14 day interval"},
+		{func(v *vineyard.Vineyard) { v.Blocks[2].Sprays[4].Product = "Myclobutanil" }, "frac-rotation", lint.Warning,
+			"group 3 sprayed on 2024-06-12 and again on 2024-06-26"},
+		{func(v *vineyard.Vineyard) {
+			for _, i := range []int{0, 1, 6} {
+				v.Blocks[3].Sprays[i].Product = "Myclobutanil"
+			}
+		}, "frac-season", lint.Warning, "group 3 sprayed 5 times in the 2024 season, past the 3"},
 	}
 	for _, c := range cases {
 		v := load(t)
@@ -93,6 +100,27 @@ func TestFindingsSortWorstFirst(t *testing.T) {
 	}
 	if (lint.Finding{Rule: "x", Message: "m"}).String() != "vineyard: note: m [x]" {
 		t.Fatal("a finding with no block is the vineyard's")
+	}
+}
+
+func TestSouthernSeasonsSpanTheNewYear(t *testing.T) {
+	f, err := os.Open("../../examples/tarrawin.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	v, err := vineyard.Parse(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// a third strobilurin in January makes three in the season that began in October
+	v.Blocks[0].Sprays[3].Product = "Trifloxystrobin"
+	fs := lint.Run(v)
+	if !strings.Contains(messages(fs), "group 11 sprayed 3 times in the 2024 season, past the 2") {
+		t.Fatalf("got\n%s", messages(fs))
+	}
+	if !strings.Contains(messages(fs), "group 11 sprayed on 2023-12-01 and again on 2023-12-22") {
+		t.Fatalf("got\n%s", messages(fs))
 	}
 }
 
