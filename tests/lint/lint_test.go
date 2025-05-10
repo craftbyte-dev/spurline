@@ -53,11 +53,11 @@ func TestEachRuleFindsItsFault(t *testing.T) {
 		{func(v *vineyard.Vineyard) { v.Blocks[3].RowSpace = 1.8; v.Blocks[3].Vines = 6000 }, "row-width", lint.Warning, "Scott Henry needs rows at least 2.0 m"},
 		{func(v *vineyard.Vineyard) { v.Blocks[4].Planted = 2025 }, "first-crop", lint.Error, "before it was planted in 2025"},
 		{func(v *vineyard.Vineyard) { v.Blocks[4].Planted = 2023 }, "first-crop", lint.Warning, "in only its second leaf"},
-		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].Brix = 0 }, "harvest-figures", lint.Note, "has no Brix"},
-		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].Brix = 12 }, "harvest-figures", lint.Warning, "too green"},
-		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].PH = 4.5 }, "harvest-figures", lint.Warning, "a juice pH of 4.50"},
-		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[0].Tonnes = 60 }, "harvest-figures", lint.Warning, "t/ha in 2024 is more than"},
-		{func(v *vineyard.Vineyard) { v.Blocks[0].Harvests[0].Date = v.Blocks[0].Sprays[9].Date }, "pre-harvest", lint.Error,
+		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[2].Brix = 0 }, "harvest-figures", lint.Note, "has no Brix"},
+		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[2].Brix = 12 }, "harvest-figures", lint.Warning, "too green"},
+		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[2].PH = 4.5 }, "harvest-figures", lint.Warning, "a juice pH of 4.50"},
+		{func(v *vineyard.Vineyard) { v.Blocks[1].Harvests[2].Tonnes = 60 }, "harvest-figures", lint.Warning, "t/ha in 2024 is more than"},
+		{func(v *vineyard.Vineyard) { v.Blocks[0].Harvests[2].Date = v.Blocks[0].Sprays[9].Date }, "pre-harvest", lint.Error,
 			"0 days after Boscalid on 2024-08-24, inside its 14 day interval"},
 		{func(v *vineyard.Vineyard) { v.Blocks[2].Sprays[4].Product = "Myclobutanil" }, "frac-rotation", lint.Warning,
 			"group 3 sprayed on 2024-06-12 and again on 2024-06-26"},
@@ -85,7 +85,8 @@ func TestEachRuleFindsItsFault(t *testing.T) {
 
 func TestFindingsSortWorstFirst(t *testing.T) {
 	v := load(t)
-	v.Blocks[1].Harvests[0].Brix = 0
+	v.Blocks[1].Harvests[2].Brix = 0
+	v.Blocks[4].Harvests = v.Blocks[4].Harvests[2:]
 	v.Blocks[4].Planted = 2025
 	v.Blocks[0].Vines = 4000
 	fs := lint.Run(v)

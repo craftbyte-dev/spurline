@@ -31,14 +31,14 @@ func TestParseTheExample(t *testing.T) {
 		t.Fatalf("got %s %v %d %d", v.Name, v.Latitude, len(v.Blocks), len(v.Products))
 	}
 	b, ok := v.Block("b2")
-	if !ok || b.Variety != "Pinot noir" || len(b.Harvests) != 2 || len(b.Corners) != 4 {
+	if !ok || b.Variety != "Pinot noir" || len(b.Harvests) != 4 || len(b.Corners) != 4 {
 		t.Fatalf("got %+v", b)
 	}
 	if got := b.Picked(2024); got != 16.3 {
 		t.Fatalf("picked %v", got)
 	}
-	if b.Picked(2023) != 0 {
-		t.Fatal("nothing picked in 2023")
+	if b.Picked(2023) != 18.8 || b.Picked(2021) != 0 {
+		t.Fatal("18.8 t in 2023 and nothing in 2021")
 	}
 	if _, ok := v.Block("B9"); ok {
 		t.Fatal("no block B9")

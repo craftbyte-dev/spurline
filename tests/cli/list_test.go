@@ -40,8 +40,8 @@ func TestListFiltersAndSorts(t *testing.T) {
 	}
 	r = run("list", "--rootstock", "1103P", record)
 	contains(t, r, "No block matches.")
-	r = run("list", "--year", "2023", "--units", "us", record)
-	contains(t, r, "crop 2023", " -", "acres")
+	r = run("list", "--year", "2021", "--units", "us", record)
+	contains(t, r, "crop 2021", " -", "acres")
 }
 
 func TestListJSON(t *testing.T) {

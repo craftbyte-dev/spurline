@@ -88,11 +88,31 @@
       ],
       "estimates": [
         {
+          "date": "2022-08-08",
+          "tonnes": 13.0
+        },
+        {
+          "date": "2023-08-04",
+          "tonnes": 16.4
+        },
+        {
           "date": "2024-08-06",
           "tonnes": 15.8
         }
       ],
       "harvests": [
+        {
+          "date": "2022-10-06",
+          "tonnes": 12.1,
+          "brix": 21.6,
+          "buyer": "estate"
+        },
+        {
+          "date": "2023-09-27",
+          "tonnes": 17.9,
+          "brix": 22.8,
+          "buyer": "estate"
+        },
         {
           "date": "2024-09-30",
           "tonnes": 14.6,
@@ -205,11 +225,31 @@
       ],
       "estimates": [
         {
+          "date": "2022-08-09",
+          "tonnes": 14.8
+        },
+        {
+          "date": "2023-08-03",
+          "tonnes": 17.1
+        },
+        {
           "date": "2024-08-05",
           "tonnes": 17.2
         }
       ],
       "harvests": [
+        {
+          "date": "2022-10-12",
+          "tonnes": 13.4,
+          "brix": 22.9,
+          "buyer": "estate"
+        },
+        {
+          "date": "2023-10-02",
+          "tonnes": 18.8,
+          "brix": 23.4,
+          "buyer": "estate"
+        },
         {
           "date": "2024-10-04",
           "tonnes": 9.1,
@@ -306,11 +346,31 @@
       ],
       "estimates": [
         {
+          "date": "2022-08-09",
+          "tonnes": 8.1
+        },
+        {
+          "date": "2023-08-03",
+          "tonnes": 9.3
+        },
+        {
           "date": "2024-08-05",
           "tonnes": 9.4
         }
       ],
       "harvests": [
+        {
+          "date": "2022-10-14",
+          "tonnes": 7.2,
+          "brix": 23.5,
+          "buyer": "estate"
+        },
+        {
+          "date": "2023-10-05",
+          "tonnes": 10.1,
+          "brix": 23.9,
+          "buyer": "estate"
+        },
         {
           "date": "2024-10-09",
           "tonnes": 8.7,
@@ -405,11 +465,31 @@
       ],
       "estimates": [
         {
+          "date": "2022-08-10",
+          "tonnes": 9.9
+        },
+        {
+          "date": "2023-08-07",
+          "tonnes": 11.2
+        },
+        {
           "date": "2024-08-07",
           "tonnes": 10.5
         }
       ],
       "harvests": [
+        {
+          "date": "2022-10-24",
+          "tonnes": 9.6,
+          "brix": 20.8,
+          "buyer": "Ashgrove Cellars"
+        },
+        {
+          "date": "2023-10-12",
+          "tonnes": 12.4,
+          "brix": 21.9,
+          "buyer": "Ashgrove Cellars"
+        },
         {
           "date": "2024-10-15",
           "tonnes": 11.3,
@@ -504,11 +584,31 @@
       ],
       "estimates": [
         {
+          "date": "2022-08-08",
+          "tonnes": 6.6
+        },
+        {
+          "date": "2023-08-04",
+          "tonnes": 7.4
+        },
+        {
           "date": "2024-08-06",
           "tonnes": 7.9
         }
       ],
       "harvests": [
+        {
+          "date": "2022-10-03",
+          "tonnes": 5.9,
+          "brix": 22.1,
+          "buyer": "Ashgrove Cellars"
+        },
+        {
+          "date": "2023-09-25",
+          "tonnes": 8.3,
+          "brix": 23.0,
+          "buyer": "Ashgrove Cellars"
+        },
         {
           "date": "2024-09-26",
           "tonnes": 7.4,

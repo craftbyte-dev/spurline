@@ -24,10 +24,10 @@ func TestSeasonsOfTheExampleBlock(t *testing.T) {
 	v := load(t)
 	b, _ := v.Block("B2")
 	ss := b.Seasons()
-	if len(ss) != 1 {
+	if len(ss) != 3 || ss[0].Year != 2022 {
 		t.Fatalf("got %d seasons", len(ss))
 	}
-	s := ss[0]
+	s := ss[2]
 	if s.Year != 2024 || s.Picks != 2 || s.Estimate != 17.2 {
 		t.Fatalf("got %+v", s)
 	}
@@ -36,7 +36,7 @@ func TestSeasonsOfTheExampleBlock(t *testing.T) {
 	// 9.1 t at 23.7 and 7.2 t at 24.1
 	near(t, s.Brix, (9.1*23.7+7.2*24.1)/16.3, 1e-9)
 	near(t, s.Accuracy(), 16.3/17.2, 1e-9)
-	near(t, b.Correction(), 16.3/17.2, 1e-9)
+	near(t, b.Correction(), (13.4/14.8+18.8/17.1+16.3/17.2)/3, 1e-9)
 }
 
 func TestSeasonsOverYears(t *testing.T) {
