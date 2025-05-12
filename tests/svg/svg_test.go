@@ -203,3 +203,36 @@ func TestStackBreaksLinesAtGaps(t *testing.T) {
 	flat := svg.Stack("flat", ds, []svg.SeasonPanel{{Series: []svg.Series{{Y: []float64{5, 5, 5, 5}}}}}, nil)
 	wellFormed(t, flat)
 }
+
+func TestMap(t *testing.T) {
+	blocks := []svg.MapBlock{
+		{ID: "B1", Label: "Chardonnay", Corners: [][2]float64{{0, 0}, {100, 0}, {100, 200}, {0, 200}}, Colour: "#ddeecc"},
+		{ID: "B2", Corners: [][2]float64{{110, 0}, {200, 0}, {200, 200}, {110, 200}}, Colour: svg.Ramp(0.5)},
+		{ID: "L1", Area: 8000, Colour: "#ccc"},
+		{ID: "L2", Area: 100, Colour: "#ccc"},
+	}
+	doc := svg.Map("Carrow Hill", blocks, []svg.LegendItem{{Colour: "#ddeecc", Label: "Chardonnay"}})
+	wellFormed(t, doc)
+	for _, want := range []string{"Carrow Hill", ">B1<", ">Chardonnay<", ">B2<", "blocks without corners", ">L1<", ">L2<", " m<"} {
+		if !strings.Contains(doc, want) {
+			t.Fatalf("lacks %q", want)
+		}
+	}
+	if strings.Count(doc, "<polygon") != 2 {
+		t.Fatal("two placed blocks")
+	}
+	only := svg.Map("loose", blocks[2:], nil)
+	wellFormed(t, only)
+	if strings.Contains(only, "<polygon") || strings.Contains(only, " m<") {
+		t.Fatal("no placed blocks, no scale")
+	}
+	if !strings.Contains(svg.Map("none", nil, nil), "nothing to draw") {
+		t.Fatal("empty")
+	}
+}
+
+func TestRamp(t *testing.T) {
+	if svg.Ramp(0) != "#ebf2d6" || svg.Ramp(1) != "#2f5f2a" || svg.Ramp(-1) != svg.Ramp(0) || svg.Ramp(2) != svg.Ramp(1) {
+		t.Fatal(svg.Ramp(0), svg.Ramp(1))
+	}
+}
