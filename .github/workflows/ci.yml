@@ -146,7 +146,9 @@ jobs:
           ./spurline climate --latitude 45.2 --svg heat.svg examples/carrow-hill-2024.csv
           ./spurline layout --rows 2.4m --vines 1.2m --corners "0,0 180,0 195,140 20,160" --bearing 10 --svg plan.svg
           ./spurline ripeness --style neutral --svg ripe.svg examples/carrow-ripeness-2024.csv
-          for f in heat.svg plan.svg ripe.svg; do grep -q '</svg>' "$f"; done
+          ./spurline map --colour yield --svg map.svg examples/carrow-hill.json
+          ./spurline map --colour age --svg ages.svg examples/tarrawin.json
+          for f in heat.svg plan.svg ripe.svg map.svg ages.svg; do grep -q '</svg>' "$f"; done
       - name: a counting sheet goes round to the estimate
         run: |
           ./spurline sample --count 12 --block 41x199 --sheet > sheet.csv
