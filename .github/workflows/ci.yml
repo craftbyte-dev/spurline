@@ -154,3 +154,9 @@ jobs:
           ./spurline sample --count 12 --block 41x199 --sheet > sheet.csv
           sed -i 's/,$/,31/' sheet.csv
           ./spurline estimate --vines 8159 --variety "Pinot noir" sheet.csv
+      - name: the report
+        run: |
+          ./spurline report --out season.md examples/carrow-hill.json
+          grep -q '^## Climate' season.md
+          ./spurline report --no-weather examples/tarrawin.json > south.md
+          grep -q '^## Findings' south.md

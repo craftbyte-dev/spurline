@@ -3,6 +3,7 @@ package cli
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 
 	"github.com/craftbyte-dev/spurline/vineyard"
 )
@@ -33,4 +34,15 @@ func latestYear(v vineyard.Vineyard) int {
 		}
 	}
 	return y
+}
+
+// weatherBeside is the path of the weather file a record names, beside the record.
+func weatherBeside(v vineyard.Vineyard, recordPath string) string {
+	if v.Weather == "" {
+		return ""
+	}
+	if filepath.IsAbs(v.Weather) {
+		return v.Weather
+	}
+	return filepath.Join(filepath.Dir(recordPath), v.Weather)
 }
