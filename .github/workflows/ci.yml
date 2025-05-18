@@ -160,3 +160,10 @@ jobs:
           grep -q '^## Climate' season.md
           ./spurline report --no-weather examples/tarrawin.json > south.md
           grep -q '^## Findings' south.md
+      - name: a new record reads and lints clean
+        run: |
+          ./spurline new --name "Kestrel Bank" --latitude 44.8 --blocks 3 --variety Riesling --area 1.5ha --rows 2.5m --vines 1.2m --out new.json
+          ./spurline lint new.json
+          ./spurline info new.json
+          ./spurline schema --out vineyard.schema.json
+          python3 -c "import json; json.load(open('vineyard.schema.json'))"
