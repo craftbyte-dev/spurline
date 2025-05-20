@@ -17,7 +17,7 @@ var groups = []struct {
 	{"spraying", []string{"mildew", "calibrate", "dose", "sprays"}},
 	{"the winery", []string{"must", "adjust"}},
 	{"the record", []string{"info", "list", "lint", "yields", "map", "report"}},
-	{"files and help", []string{"new", "schema"}},
+	{"files and help", []string{"new", "schema", "explain"}},
 }
 
 // Groups lists the overview's groups and their commands, so tests can hold every command
@@ -61,4 +61,21 @@ func groupedOverview(b *strings.Builder) {
 }
 
 // seeAlso is the explain topic behind each command's figures.
-var seeAlso = map[string]string{}
+var seeAlso = map[string]string{
+	"varieties": "phenology", "rootstocks": "rootstocks", "soil": "soil", "layout": "layout", "rows": "sun",
+	"trellis": "trellis", "bill": "layout", "climate": "degree-days", "stages": "phenology", "frost": "frost",
+	"irrigate": "water", "balance": "balance", "prune": "pruning", "canopy": "canopy", "quadrat": "quadrat",
+	"sample": "estimate", "estimate": "estimate", "ripeness": "ripeness", "mildew": "mildew", "calibrate": "sprayer",
+	"dose": "dose", "sprays": "intervals", "must": "must", "adjust": "corrections", "info": "lint", "list": "lint",
+	"lint": "lint", "yields": "estimate", "report": "lint",
+}
+
+// SeeAlso is the explain topic behind each command, so tests can hold every one to a real
+// topic.
+func SeeAlso() map[string]string {
+	out := map[string]string{}
+	for k, v := range seeAlso {
+		out[k] = v
+	}
+	return out
+}
