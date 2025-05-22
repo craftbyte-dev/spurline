@@ -166,4 +166,7 @@ jobs:
           ./spurline lint new.json
           ./spurline info new.json
           ./spurline schema --out vineyard.schema.json
+          ./spurline completion bash > spurline.bash && bash -n spurline.bash
+          ./spurline completion zsh > _spurline
+          ./spurline completion fish > spurline.fish
           python3 -c "import json; json.load(open('vineyard.schema.json'))"

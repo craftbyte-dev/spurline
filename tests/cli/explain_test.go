@@ -39,7 +39,7 @@ func TestEveryCommandPointsAtARealTopic(t *testing.T) {
 	}
 	for _, name := range cli.Commands() {
 		switch name {
-		case "new", "schema", "explain", "map":
+		case "new", "schema", "explain", "map", "completion":
 			continue
 		}
 		if _, ok := see[name]; !ok {

@@ -161,3 +161,12 @@ func Named(name string) (Topic, error) {
 	}
 	return Topic{}, fmt.Errorf("no topic %q; spurline explain lists them", name)
 }
+
+// Topics lists the topics' names in order.
+func Topics() []string {
+	var out []string
+	for _, t := range All() {
+		out = append(out, t.Name)
+	}
+	return out
+}

@@ -17,7 +17,7 @@ var groups = []struct {
 	{"spraying", []string{"mildew", "calibrate", "dose", "sprays"}},
 	{"the winery", []string{"must", "adjust"}},
 	{"the record", []string{"info", "list", "lint", "yields", "map", "report"}},
-	{"files and help", []string{"new", "schema", "explain"}},
+	{"files and help", []string{"new", "schema", "explain", "completion"}},
 }
 
 // Groups lists the overview's groups and their commands, so tests can hold every command
