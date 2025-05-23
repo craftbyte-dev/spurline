@@ -88,6 +88,8 @@ func TestParseRefusesWhatItCannotRead(t *testing.T) {
 		{"20 R", units.Temperature, "in C, F or K"},
 		{"3 kg/vine", units.Yield, "not a unit of yield"},
 		{"1e999 m", units.Length, "not a number"},
+		{"1e308 km", units.Length, "too large"},
+		{"-2e15 kN", units.Force, "too large"},
 	}
 	for _, c := range cases {
 		_, err := units.Parse(c.text, c.kind)

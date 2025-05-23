@@ -75,6 +75,23 @@ jobs:
           echo "total coverage $total%"
           awk -v t="$total" 'BEGIN { exit !(t >= 90) }'
 
+  fuzz:
+    name: fuzz the readers
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.5"
+          cache: false
+      - name: quantities
+        run: go test ./tests/units -run '^$' -fuzz '^FuzzParse$' -fuzztime 30s
+      - name: sugar readings
+        run: go test ./tests/must -run '^$' -fuzz '^FuzzParse$' -fuzztime 30s
+      - name: weather files
+        run: go test ./tests/climate -run '^$' -fuzz '^FuzzRead$' -fuzztime 30s
+
   examples:
     name: examples through the command line
     runs-on: ubuntu-24.04

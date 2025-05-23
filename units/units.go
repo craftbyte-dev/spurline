@@ -100,6 +100,9 @@ var factors = map[Kind]map[string]float64{
 	},
 }
 
+// MaxMagnitude is the largest number a quantity may be written with.
+const MaxMagnitude = 1e15
+
 // tonWords are the bare words for a ton, which could mean either of two masses.
 var tonWords = map[string]bool{"ton": true, "tons": true}
 
@@ -115,6 +118,10 @@ func Parse(text string, kind Kind) (float64, error) {
 	v, err := strconv.ParseFloat(m[1], 64)
 	if err != nil || math.IsInf(v, 0) || math.IsNaN(v) {
 		return 0, fmt.Errorf("%q is not a number", m[1])
+	}
+	if math.Abs(v) > MaxMagnitude {
+		// past this no vineyard quantity lies, and a conversion could run to infinity
+		return 0, fmt.Errorf("%q is too large to be a %s", text, kind)
 	}
 	unit := strings.ToLower(strings.Join(strings.Fields(m[2]), " "))
 	if unit == "" {
