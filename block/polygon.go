@@ -32,13 +32,25 @@ func ParsePolygon(text string) (Polygon, error) {
 	return p, p.Check()
 }
 
-// Check refuses a boundary that encloses nothing or crosses itself.
+// MaxSpan is the farthest a block may stretch, m.
+const MaxSpan = 5000.0
+
+// Check refuses a boundary that encloses nothing, crosses itself or stretches past what a
+// block can be.
 func (p Polygon) Check() error {
 	if len(p) < 3 {
 		return fmt.Errorf("a block needs at least three corners, not %d", len(p))
 	}
 	if math.Abs(p.Area()) < 1 {
 		return fmt.Errorf("the corners enclose no area")
+	}
+	x0, y0, x1, y1 := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
+	for _, c := range p {
+		x0, x1 = math.Min(x0, c.X), math.Max(x1, c.X)
+		y0, y1 = math.Min(y0, c.Y), math.Max(y1, c.Y)
+	}
+	if x1-x0 > MaxSpan || y1-y0 > MaxSpan {
+		return fmt.Errorf("the corners span %.0f by %.0f m, more than a block's %g", x1-x0, y1-y0, MaxSpan)
 	}
 	n := len(p)
 	for i := 0; i < n; i++ {
@@ -55,10 +67,18 @@ func (p Polygon) Check() error {
 	return nil
 }
 
+// crosses says whether two edges meet: crossing, or one touching the other, which for edges
+// that are not neighbours makes the boundary touch itself.
 func crosses(a, b, c, d Point) bool {
 	o := func(p, q, r Point) float64 { return (q.X-p.X)*(r.Y-p.Y) - (q.Y-p.Y)*(r.X-p.X) }
+	on := func(p, q, r Point) bool {
+		return math.Min(p.X, q.X) <= r.X && r.X <= math.Max(p.X, q.X) && math.Min(p.Y, q.Y) <= r.Y && r.Y <= math.Max(p.Y, q.Y)
+	}
 	d1, d2, d3, d4 := o(c, d, a), o(c, d, b), o(a, b, c), o(a, b, d)
-	return ((d1 > 0) != (d2 > 0)) && ((d3 > 0) != (d4 > 0)) && d1 != 0 && d2 != 0 && d3 != 0 && d4 != 0
+	if ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0)) {
+		return true
+	}
+	return d1 == 0 && on(c, d, a) || d2 == 0 && on(c, d, b) || d3 == 0 && on(a, b, c) || d4 == 0 && on(a, b, d)
 }
 
 // Area is the boundary's area by the shoelace formula, positive when the corners run

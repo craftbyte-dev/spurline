@@ -21,6 +21,8 @@ func TestParsePolygon(t *testing.T) {
 		{"0,0 x,1 2,2", "not two numbers"},
 		{"0,0 1 2,2", "not x,y"},
 		{"0,0 30,10 30,0 0,20", "crosses itself"},
+		{"0,0 100,100 70,0 40,40 0,100", "crosses itself"}, // touches itself at 40,40
+		{"0,0 100,0 555555550,200", "more than a block's 5000"},
 	}
 	for _, c := range cases {
 		_, err := block.ParsePolygon(c.text)
