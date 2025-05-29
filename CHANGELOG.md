@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0, 2025-05-29
+
+The first release.
+
+- Planting: the variety and rootstock catalogues and a rootstock chooser, soil texture and
+  held water, block layout from a rectangle or corners, row bearings by the light on each
+  face, trellis wire tensions and end assemblies, and the bill of materials.
+- The season: degree days, the Huglin, BEDD and cool night indices, Winkler regions, stage
+  dates by the Grapevine Flowering Veraison model, frost danger and sprinkler starts,
+  irrigation needs and a daily soil water balance.
+- The vines: pruning balance, canopy and point quadrat checks, sample picking, crop
+  estimates with their range, and ripeness tracking to a picking window.
+- Spraying: powdery and downy mildew pressure, sprayer calibration, canopy adapted doses
+  and the spray log with entry and picking holds.
+- The winery: sugar scales, potential alcohol, chaptalising, watering back and acid.
+- The record: a JSON vineyard record with info, list, lint, yields, map and report.
