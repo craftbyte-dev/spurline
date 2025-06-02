@@ -129,6 +129,12 @@ light. Alcohol bends light too, so a refractometer partway through a ferment nee
 raise. Water brings an overripe must down by the mass of solids, which water does not change, and
 thins the acid as it goes. Acid is added or taken out by the gram, weighed by each product's mass
 for each acid group; the pH follows by the must's buffer, about 120 mmol a litre for each unit.`},
+	{"nutrition", "petiole analyses and the vine's nutrition",
+		`The petiole of a leaf opposite a bunch, taken at full bloom or at veraison, shows what the vine
+has taken up. Each nutrient is set against its sufficiency range for the stage: below it the vine
+is short, below seven tenths of it deficient, above it in excess. Potassium and magnesium compete
+at the root, so a ratio of potassium to magnesium past seven warns of magnesium shortage even when
+both read within range. Sample the same blocks at the same stage each year to follow the trend.`},
 	{"lint", "what a record is looked over for",
 		`Lint finds what reads cleanly but a grower would question: vine counts the spacing cannot
 give, trellises too wide for their rows, picks before a vine could bear or inside a spray's

@@ -38,6 +38,14 @@ var Ranges = map[string][]Range{
 	},
 }
 
+// amount writes a value in the range's unit: a percentage closed up, parts a million spaced.
+func (r Range) amount(v float64) string {
+	if r.Unit == "%" {
+		return fmt.Sprintf("%g%%", v)
+	}
+	return fmt.Sprintf("%g %s", v, r.Unit)
+}
+
 // Stages lists the stages ranges are given for.
 func Stages() []string {
 	var out []string
@@ -106,13 +114,13 @@ func Judge(stage string, sample map[string]float64) (Judgement, error) {
 		switch {
 		case v < r.Low*DeficientShare:
 			jd.Level = Deficient
-			j.Findings = append(j.Findings, fmt.Sprintf("%s deficient: %g %s, well below %g", r.Nutrient, v, r.Unit, r.Low))
+			j.Findings = append(j.Findings, fmt.Sprintf("%s deficient: %s, well below %g", r.Nutrient, r.amount(v), r.Low))
 		case v < r.Low:
 			jd.Level = Low
-			j.Findings = append(j.Findings, fmt.Sprintf("%s low: %g %s, below %g", r.Nutrient, v, r.Unit, r.Low))
+			j.Findings = append(j.Findings, fmt.Sprintf("%s low: %s, below %g", r.Nutrient, r.amount(v), r.Low))
 		case v > r.High:
 			jd.Level = High
-			j.Findings = append(j.Findings, fmt.Sprintf("%s high: %g %s, above %g", r.Nutrient, v, r.Unit, r.High))
+			j.Findings = append(j.Findings, fmt.Sprintf("%s high: %s, above %g", r.Nutrient, r.amount(v), r.High))
 		}
 		j.Nutrients = append(j.Nutrients, jd)
 	}

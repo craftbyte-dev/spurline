@@ -40,7 +40,7 @@ func TestJudgeFindsShortagesAndExcess(t *testing.T) {
 		t.Fatalf("got %+v", j.Nutrients)
 	}
 	all := strings.Join(j.Findings, "; ")
-	for _, want := range []string{"N deficient: 1 %, well below 1.6", "K low", "B high: 60 ppm", "K to Mg of 9.3, above 7"} {
+	for _, want := range []string{"N deficient: 1%, well below 1.6", "K low", "B high: 60 ppm", "K to Mg of 9.3, above 7"} {
 		if !strings.Contains(all, want) {
 			t.Fatalf("want %q in %v", want, j.Findings)
 		}

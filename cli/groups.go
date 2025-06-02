@@ -13,7 +13,7 @@ var groups = []struct {
 }{
 	{"planting", []string{"varieties", "rootstocks", "soil", "layout", "rows", "trellis", "bill"}},
 	{"the season", []string{"climate", "stages", "frost", "irrigate", "balance"}},
-	{"the vines", []string{"prune", "canopy", "quadrat", "sample", "estimate", "ripeness"}},
+	{"the vines", []string{"prune", "canopy", "quadrat", "petiole", "sample", "estimate", "ripeness"}},
 	{"spraying", []string{"mildew", "calibrate", "dose", "sprays"}},
 	{"the winery", []string{"must", "adjust"}},
 	{"the record", []string{"info", "list", "lint", "yields", "map", "report"}},
@@ -66,7 +66,7 @@ var seeAlso = map[string]string{
 	"trellis": "trellis", "bill": "layout", "climate": "degree-days", "stages": "phenology", "frost": "frost",
 	"irrigate": "water", "balance": "balance", "prune": "pruning", "canopy": "canopy", "quadrat": "quadrat",
 	"sample": "estimate", "estimate": "estimate", "ripeness": "ripeness", "mildew": "mildew", "calibrate": "sprayer",
-	"dose": "dose", "sprays": "intervals", "must": "must", "adjust": "corrections", "info": "lint", "list": "lint",
+	"dose": "dose", "sprays": "intervals", "must": "must", "petiole": "nutrition", "adjust": "corrections", "info": "lint", "list": "lint",
 	"lint": "lint", "yields": "estimate", "report": "lint",
 }
 
