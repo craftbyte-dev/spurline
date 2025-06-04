@@ -152,6 +152,8 @@ jobs:
           expect 0 ./spurline prune --target 3.6kg --variety "Pinot noir"
           expect 0 ./spurline canopy --shoots 18 --leaves 14 --vein 9cm --laterals 30% --height 1.1m --width 0.45m --gaps 25% --crop 3.2kg --rows 2.4m --vines 1.2m
           expect 3 ./spurline petiole --stage bloom examples/carrow-petioles-2024.csv
+          expect 0 ./spurline feed --block B4 --petioles examples/carrow-petioles-2024.csv examples/carrow-hill.json
+          expect 0 ./spurline feed --crop "4 tons/acre" --area "3 acres" --prunings --units us
           expect 3 ./spurline quadrat --insertions "LLLL LLCLL LLL LCCL LLLLL LLCL LLL LLLL LCLL LLL"
           expect 0 ./spurline sample --cv 25% --within 10% --block 41x199 --seed 2025
           expect 0 ./spurline estimate --vines 8159 --missing 2% --lag 44g --area 2.05ha examples/carrow-bunch-counts.csv
