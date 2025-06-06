@@ -163,6 +163,8 @@ jobs:
           ./spurline mildew --shoots 2024-05-05 --from 2024-05-01 --to 2024-08-31 examples/carrow-hill-2024.csv
           ./spurline calibrate --nozzles 8 --nozzle lilac --pressure 8bar --timed "100m in 58s" --rows 2.4m --target 350
           ./spurline dose --height 0.6m --width 0.35m --rows 2.4m --label "2.5 kg" --area 2.05ha
+          ./spurline pick --block B2 --pickers 18 --rate 110kg --hours 7 --intake 12t examples/carrow-hill.json
+          ./spurline pick --tonnes "50 short tons" --machine 9t --hours 10 --units us
           ./spurline must --temperature 27C 1.096
           ./spurline must --original 24brix --now 9brix
           ./spurline adjust --volume 2400l --sugar 19.5brix --to 12.5% --zone b

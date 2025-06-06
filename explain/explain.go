@@ -23,6 +23,12 @@ the least and greatest and counts the part above the base, which credits cool da
 afternoons. Summed over April to October in the north, or October to April in the south, they
 place a site in one of Winkler's regions, from Ia, where only early whites ripen, to V, the
 heat of fortified and bulk wine. A record missing days sums only the days it holds.`},
+	{"harvest", "planning a pick",
+		`A hand picker cuts about 80 to 120 kg of fruit an hour, a harvester eight tonnes or more.
+The pace is held to what the winery can take in a day, so fruit does not wait warming in bins.
+Bins in use are a day's worth for each day a bin is gone, filled, carted, tipped and returned;
+truckloads follow from the bins a truck carries. A block's latest estimate is corrected by its own
+record of picked against estimated before the plan is made.`},
 	{"indices", "the Huglin index, BEDD and the cool night index",
 		`The Huglin index weighs the day's greatest temperature with its mean, April to September,
 and lengthens the sum for the longer days of high latitudes. Gladstones's biologically effective
