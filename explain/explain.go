@@ -28,7 +28,9 @@ heat of fortified and bulk wine. A record missing days sums only the days it hol
 The pace is held to what the winery can take in a day, so fruit does not wait warming in bins.
 Bins in use are a day's worth for each day a bin is gone, filled, carted, tipped and returned;
 truckloads follow from the bins a truck carries. A block's latest estimate is corrected by its own
-record of picked against estimated before the plan is made.`},
+record of picked against estimated before the plan is made. At the winery a tonne of white grapes
+gives about 500 L running free and 200 more from the press; reds, pressed after they ferment, give
+about 730 L in all; a sparkling base keeps only the gentle first pressing.`},
 	{"indices", "the Huglin index, BEDD and the cool night index",
 		`The Huglin index weighs the day's greatest temperature with its mean, April to September,
 and lengthens the sum for the longer days of high latitudes. Gladstones's biologically effective
