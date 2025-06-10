@@ -38,16 +38,9 @@ func doseCommand(e env, args []string) error {
 		return err
 	}
 	var c spray.Canopy
-	for _, l := range []struct {
-		name, text string
-		to         *float64
-	}{{"height", *height, &c.Height}, {"width", *width, &c.Width}, {"rows", *rows, &c.Rows}} {
-		if l.text == "" {
-			return usagef("give the canopy's --%s", l.name)
-		}
-		if *l.to, err = units.Positive(l.text, units.Length); err != nil {
-			return usagef("--%s: %v", l.name, err)
-		}
+	if err := required(units.Length, need{"height", *height, &c.Height}, need{"width", *width, &c.Width},
+		need{"rows", *rows, &c.Rows}); err != nil {
+		return err
 	}
 	m := labelDose.FindStringSubmatch(*label)
 	if m == nil {

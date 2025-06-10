@@ -37,9 +37,9 @@ func yieldsCommand(e env, args []string) error {
 	}
 	blocks := v.Sorted()
 	if *id != "" {
-		b, ok := v.Block(*id)
-		if !ok {
-			return fmt.Errorf("no block %q in %s", *id, v.Name)
+		b, err := blockOf(v, *id)
+		if err != nil {
+			return err
 		}
 		blocks = []vineyard.Block{b}
 	}

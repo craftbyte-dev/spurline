@@ -3,7 +3,6 @@ package cli
 import (
 	"fmt"
 	"math"
-	"time"
 
 	"github.com/craftbyte-dev/spurline/frost"
 	"github.com/craftbyte-dev/spurline/units"
@@ -125,16 +124,13 @@ func frostScan(e env, sys units.System, st frost.Stage, files []string, from, to
 	if err != nil {
 		return err
 	}
-	start, end := r.Days[0].Date, r.Days[len(r.Days)-1].Date
-	if from != "" {
-		if start, err = time.Parse("2006-01-02", from); err != nil {
-			return usagef("--from: %q is not a date", from)
-		}
+	start, err := dateOption("from", from, r.Days[0].Date)
+	if err != nil {
+		return err
 	}
-	if to != "" {
-		if end, err = time.Parse("2006-01-02", to); err != nil {
-			return usagef("--to: %q is not a date", to)
-		}
+	end, err := dateOption("to", to, r.Days[len(r.Days)-1].Date)
+	if err != nil {
+		return err
 	}
 	var hits int
 	t := newTable(e.stdout, "night", "least", "buds lost")

@@ -5,7 +5,6 @@ import (
 	"math"
 	"sort"
 	"strings"
-	"time"
 
 	"github.com/craftbyte-dev/spurline/climate"
 	"github.com/craftbyte-dev/spurline/units"
@@ -55,16 +54,9 @@ func balanceCommand(e env, args []string) error {
 		return usagef("give the vineyard's --latitude")
 	}
 	var rs, vs, h, w float64
-	for _, l := range []struct {
-		name, text string
-		to         *float64
-	}{{"rows", *rows, &rs}, {"vines", *vines, &vs}, {"height", *height, &h}, {"width", *width, &w}} {
-		if l.text == "" {
-			return usagef("give the --%s", l.name)
-		}
-		if *l.to, err = units.Positive(l.text, units.Length); err != nil {
-			return usagef("--%s: %v", l.name, err)
-		}
+	if err := required(units.Length, need{"rows", *rows, &rs}, need{"vines", *vines, &vs}, need{"height", *height, &h},
+		need{"width", *width, &w}); err != nil {
+		return err
 	}
 	var soil water.Soil
 	switch {
@@ -119,15 +111,11 @@ func balanceCommand(e env, args []string) error {
 	}
 	h0 := climate.HemisphereOf(*lat)
 	sFrom, sTo := climate.Season(h0, seasonYear(r, h0))
-	if *from != "" {
-		if sFrom, err = time.Parse("2006-01-02", *from); err != nil {
-			return usagef("--from: %q is not a date", *from)
-		}
+	if sFrom, err = dateOption("from", *from, sFrom); err != nil {
+		return err
 	}
-	if *to != "" {
-		if sTo, err = time.Parse("2006-01-02", *to); err != nil {
-			return usagef("--to: %q is not a date", *to)
-		}
+	if sTo, err = dateOption("to", *to, sTo); err != nil {
+		return err
 	}
 	days := r.Between(sFrom, sTo)
 	kc := func(d climate.Day) float64 {

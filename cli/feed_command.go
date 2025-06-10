@@ -52,9 +52,9 @@ func feedCommand(e env, args []string) error {
 		if err != nil {
 			return err
 		}
-		b, ok := v.Block(*id)
-		if !ok {
-			return fmt.Errorf("no block %q in %s", *id, v.Name)
+		b, err := blockOf(v, *id)
+		if err != nil {
+			return err
 		}
 		ss := b.Seasons()
 		if len(ss) == 0 {

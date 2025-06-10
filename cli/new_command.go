@@ -65,17 +65,11 @@ func newCommand(e env, args []string) error {
 		return usagef("--trellis: %v", err)
 	}
 	var a, rsp, vsp float64
-	for _, l := range []struct {
-		flag, text string
-		kind       units.Kind
-		to         *float64
-	}{{"area", *area, units.Area, &a}, {"rows", *rows, units.Length, &rsp}, {"vines", *vines, units.Length, &vsp}} {
-		if l.text == "" {
-			return usagef("give the --%s", l.flag)
-		}
-		if *l.to, err = units.Positive(l.text, l.kind); err != nil {
-			return usagef("--%s: %v", l.flag, err)
-		}
+	if err := required(units.Area, need{"area", *area, &a}); err != nil {
+		return err
+	}
+	if err := required(units.Length, need{"rows", *rows, &rsp}, need{"vines", *vines, &vsp}); err != nil {
+		return err
 	}
 	ha := a / 1e4
 	// nine tenths of the area's full count, for headlands and the row ends

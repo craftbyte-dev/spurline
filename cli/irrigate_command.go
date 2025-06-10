@@ -3,7 +3,6 @@ package cli
 import (
 	"fmt"
 	"math"
-	"time"
 
 	"github.com/craftbyte-dev/spurline/units"
 	"github.com/craftbyte-dev/spurline/water"
@@ -47,16 +46,9 @@ func irrigateCommand(e env, args []string) error {
 		return usagef("give the vineyard's --latitude")
 	}
 	var rs, vs, h, w, el float64
-	for _, l := range []struct {
-		name, text string
-		to         *float64
-	}{{"rows", *rows, &rs}, {"vines", *vines, &vs}, {"height", *height, &h}, {"width", *width, &w}} {
-		if l.text == "" {
-			return usagef("give the --%s", l.name)
-		}
-		if *l.to, err = units.Positive(l.text, units.Length); err != nil {
-			return usagef("--%s: %v", l.name, err)
-		}
+	if err := required(units.Length, need{"rows", *rows, &rs}, need{"vines", *vines, &vs}, need{"height", *height, &h},
+		need{"width", *width, &w}); err != nil {
+		return err
 	}
 	if el, err = units.Parse(*elev, units.Length); err != nil {
 		return usagef("--elevation: %v", err)
@@ -77,17 +69,13 @@ func irrigateCommand(e env, args []string) error {
 	if err != nil {
 		return err
 	}
-	end := r.Days[len(r.Days)-1].Date
-	if *to != "" {
-		if end, err = time.Parse("2006-01-02", *to); err != nil {
-			return usagef("--to: %q is not a date", *to)
-		}
+	end, err := dateOption("to", *to, r.Days[len(r.Days)-1].Date)
+	if err != nil {
+		return err
 	}
-	start := end.AddDate(0, 0, -6)
-	if *from != "" {
-		if start, err = time.Parse("2006-01-02", *from); err != nil {
-			return usagef("--from: %q is not a date", *from)
-		}
+	start, err := dateOption("from", *from, end.AddDate(0, 0, -6))
+	if err != nil {
+		return err
 	}
 	days := r.Between(start, end)
 	if len(days) == 0 {

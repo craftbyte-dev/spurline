@@ -75,16 +75,9 @@ func canopyCommand(e env, args []string) error {
 		return err
 	}
 	var rs, vs, kg float64
-	for _, l := range []struct {
-		name, text string
-		to         *float64
-	}{{"height", *height, &c.Height}, {"width", *width, &c.Width}, {"rows", *rows, &rs}, {"vines", *vines, &vs}} {
-		if l.text == "" {
-			return usagef("give the --%s", l.name)
-		}
-		if *l.to, err = units.Positive(l.text, units.Length); err != nil {
-			return usagef("--%s: %v", l.name, err)
-		}
+	if err := required(units.Length, need{"height", *height, &c.Height}, need{"width", *width, &c.Width},
+		need{"rows", *rows, &rs}, need{"vines", *vines, &vs}); err != nil {
+		return err
 	}
 	if *crop == "" {
 		return usagef("give the --crop on each vine")

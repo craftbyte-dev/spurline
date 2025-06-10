@@ -2,7 +2,6 @@ package cli
 
 import (
 	"fmt"
-	"time"
 
 	"github.com/craftbyte-dev/spurline/disease"
 )
@@ -34,25 +33,15 @@ func mildewCommand(e env, args []string) error {
 	if err != nil {
 		return err
 	}
-	date := func(flag, text string, fallback time.Time) (time.Time, error) {
-		if text == "" {
-			return fallback, nil
-		}
-		t, err := time.Parse("2006-01-02", text)
-		if err != nil {
-			return time.Time{}, usagef("--%s: %q is not a date", flag, text)
-		}
-		return t, nil
-	}
-	start, err := date("from", *from, r.Days[0].Date)
+	start, err := dateOption("from", *from, r.Days[0].Date)
 	if err != nil {
 		return err
 	}
-	end, err := date("to", *to, r.Days[len(r.Days)-1].Date)
+	end, err := dateOption("to", *to, r.Days[len(r.Days)-1].Date)
 	if err != nil {
 		return err
 	}
-	sh, err := date("shoots", *shoots, start)
+	sh, err := dateOption("shoots", *shoots, start)
 	if err != nil {
 		return err
 	}

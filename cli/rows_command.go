@@ -98,9 +98,9 @@ func rowsCommand(e env, args []string) error {
 	days := seasonDays(*lat)
 	when := "the growing season's mean day"
 	if *date != "" {
-		t, err := time.Parse("2006-01-02", *date)
+		t, err := dateOption("date", *date, time.Time{})
 		if err != nil {
-			return usagef("--date: %q is not a date like 2025-07-15", *date)
+			return err
 		}
 		days, when = []int{t.YearDay()}, t.Format("2 January")
 	}

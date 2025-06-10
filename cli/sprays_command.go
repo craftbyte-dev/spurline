@@ -25,11 +25,9 @@ func spraysCommand(e env, args []string) error {
 	if err != nil {
 		return err
 	}
-	var when time.Time
-	if *on != "" {
-		if when, err = time.Parse("2006-01-02", *on); err != nil {
-			return usagef("--on: %q is not a date", *on)
-		}
+	when, err := dateOption("on", *on, time.Time{})
+	if err != nil {
+		return err
 	}
 	v, _, err := readVineyard(files)
 	if err != nil {
@@ -37,9 +35,9 @@ func spraysCommand(e env, args []string) error {
 	}
 	blocks := v.Sorted()
 	if *id != "" {
-		b, ok := v.Block(*id)
-		if !ok {
-			return fmt.Errorf("no block %q in %s", *id, v.Name)
+		b, err := blockOf(v, *id)
+		if err != nil {
+			return err
 		}
 		blocks = []vineyard.Block{b}
 	}
