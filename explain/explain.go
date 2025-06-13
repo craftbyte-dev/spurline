@@ -123,6 +123,12 @@ more, and shows as oil spots once its incubation, shorter in warmth, is done.`},
 		`Each product's label sets the days that must pass between its last spray and the pick, and
 the hours before workers may enter without protective gear. A pick inside any spray's interval is
 an error in the record, and may be one in the wine.`},
+	{"replanting", "planting back missing vines",
+		`Vines die from trunk disease, frost, machinery and rodents, and a block loses a few in every
+hundred each winter. Gaps are interplanted with young vines, which take about three years to come
+to a full crop: nothing the first, a part the second, most of it the third. A row missing more than
+a quarter of its vines is often better pulled and planted whole, since young vines in an old row
+are shaded and outcompeted by the grown vines beside them.`},
 	{"resistance", "fungicide resistance groups",
 		`Fungicides acting at one site in the fungus lose their hold if sprayed too often: alternate
 groups, with a protectant between two sprays of the same one, and keep each within its seasonal

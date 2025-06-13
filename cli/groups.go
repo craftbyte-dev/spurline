@@ -13,7 +13,7 @@ var groups = []struct {
 }{
 	{"planting", []string{"varieties", "rootstocks", "soil", "layout", "rows", "trellis", "bill"}},
 	{"the season", []string{"climate", "stages", "frost", "irrigate", "balance"}},
-	{"the vines", []string{"prune", "canopy", "quadrat", "petiole", "feed", "sample", "estimate", "ripeness"}},
+	{"the vines", []string{"replant", "prune", "canopy", "quadrat", "petiole", "feed", "sample", "estimate", "ripeness"}},
 	{"spraying", []string{"mildew", "calibrate", "dose", "sprays"}},
 	{"the winery", []string{"pick", "crush", "must", "adjust"}},
 	{"the record", []string{"info", "list", "lint", "yields", "map", "report"}},
@@ -64,7 +64,7 @@ func groupedOverview(b *strings.Builder) {
 var seeAlso = map[string]string{
 	"varieties": "phenology", "rootstocks": "rootstocks", "soil": "soil", "layout": "layout", "rows": "sun",
 	"trellis": "trellis", "bill": "layout", "climate": "degree-days", "stages": "phenology", "frost": "frost",
-	"irrigate": "water", "balance": "balance", "prune": "pruning", "canopy": "canopy", "quadrat": "quadrat",
+	"irrigate": "water", "balance": "balance", "prune": "pruning", "replant": "replanting", "canopy": "canopy", "quadrat": "quadrat",
 	"sample": "estimate", "estimate": "estimate", "ripeness": "ripeness", "mildew": "mildew", "calibrate": "sprayer",
 	"dose": "dose", "sprays": "intervals", "must": "must", "petiole": "nutrition", "feed": "nutrition", "adjust": "corrections", "pick": "harvest", "crush": "harvest", "info": "lint", "list": "lint",
 	"lint": "lint", "yields": "estimate", "report": "lint",

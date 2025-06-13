@@ -148,6 +148,7 @@ jobs:
           expect 0 ./spurline frost --stage budburst --low -2.5C --dew -7C
           expect 0 ./spurline irrigate --latitude 45.2 --rows 2.4m --vines 1.2m --height 1.1m --width 0.45m --from 2024-07-15 --to 2024-07-21 --deficit 70% examples/carrow-hill-2024.csv
           expect 0 ./spurline balance --latitude 45.2 --rows 2.4m --vines 1.2m --height 1.1m --width 0.45m --soil "silt loam" --trigger 55% --refill 30% --weekly examples/carrow-hill-2024.csv
+          expect 0 ./spurline replant --block B3 --record examples/carrow-hill.json examples/carrow-b3-count.csv
           expect 0 ./spurline prune --vines 1.2m examples/carrow-pruning.csv
           expect 0 ./spurline prune --target 3.6kg --variety "Pinot noir"
           expect 0 ./spurline canopy --shoots 18 --leaves 14 --vein 9cm --laterals 30% --height 1.1m --width 0.45m --gaps 25% --crop 3.2kg --rows 2.4m --vines 1.2m
