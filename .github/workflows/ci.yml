@@ -119,6 +119,7 @@ jobs:
           ./spurline info examples/carrow-hill.json
           ./spurline list --sort yield examples/carrow-hill.json
           ./spurline yields examples/carrow-hill.json
+          ./spurline history --block B2 --from 2024-01-01 examples/carrow-hill.json
           ./spurline sprays --block B2 --on 2024-09-20 examples/carrow-hill.json
           ./spurline info --units us examples/tarrawin.json
       - name: planting
