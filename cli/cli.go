@@ -88,6 +88,15 @@ func Run(argv []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	return Failed
 }
 
+// Examples is each command's example line, shown by help, so tests can run every one.
+func Examples() map[string]string {
+	out := make(map[string]string, len(examples))
+	for k, v := range examples {
+		out[k] = v
+	}
+	return out
+}
+
 // Commands lists every command's name, in order.
 func Commands() []string { return names() }
 

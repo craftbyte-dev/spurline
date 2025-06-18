@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0, 2025-06-18
+
+- Petiole analyses judged against the bloom and veraison ranges, and a fertiliser plan that
+  replaces what the crop and prunings take, scaled by what the petioles showed.
+- Harvest plans for hand crews or a machine within the winery's intake, with bins and loads,
+  and the juice, wine, bottles and cases a pick makes, or the grapes for so many cases.
+- Replanting plans from a crew's row count, and each block's history from its record.
+- Block corners that touch themselves, and blocks stretching past five kilometres, are now
+  refused; the fuzzer found both.
+- The commands share one reader for lengths, dates and blocks, so mistakes read alike.
+
 ## 0.1.0, 2025-05-29
 
 The first release.
