@@ -143,6 +143,7 @@ jobs:
           }
           expect 0 ./spurline climate --latitude 45.2 --monthly examples/carrow-hill-2024.csv
           expect 0 ./spurline climate --latitude -34.6 --method sine examples/tarrawin-2024.csv
+          expect 0 ./spurline compare --latitude 45.2 examples/carrow-hill-2023.csv examples/carrow-hill-2024.csv
           expect 0 ./spurline stages --variety "Pinot noir,Chardonnay,Syrah" --latitude 45.2 examples/carrow-hill-2024.csv
           expect 0 ./spurline stages --variety "Shiraz,Grenache" --latitude -34.6 examples/tarrawin-2024.csv
           expect 3 ./spurline frost --stage "first leaf" --from 2024-03-15 --to 2024-05-15 examples/carrow-hill-2024.csv
