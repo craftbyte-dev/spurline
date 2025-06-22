@@ -68,3 +68,44 @@ func TestSprinkle(t *testing.T) {
 		t.Fatal("no night is twenty hours of frost")
 	}
 }
+
+func TestWindMachines(t *testing.T) {
+	m, err := frost.WindMachines(100000, 3, 1, 6)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m.Count != 3 || !m.Works || m.Gain != 1.5 || m.Fuel != 3*11*6 {
+		t.Fatalf("got %+v", m)
+	}
+	windy, _ := frost.WindMachines(100000, 3, 4, 6)
+	if windy.Works || windy.Gain != 0 || !strings.Contains(windy.Why, "mixes the air") {
+		t.Fatalf("got %+v", windy)
+	}
+	flat, _ := frost.WindMachines(40000, 0.5, 0.5, 6)
+	if flat.Works || !strings.Contains(flat.Why, "too little warmth") || flat.Count != 1 {
+		t.Fatalf("got %+v", flat)
+	}
+	if _, err := frost.WindMachines(0, 3, 1, 6); err == nil {
+		t.Fatal("no area")
+	}
+}
+
+func TestAdvice(t *testing.T) {
+	bb, _ := frost.StageNamed("budburst")
+	got := strings.Join(frost.Advice(bb, -1, 2, 1), "; ")
+	if !strings.Contains(got, "no protection needed") {
+		t.Fatal(got)
+	}
+	got = strings.Join(frost.Advice(bb, -4, 3, 1), "; ")
+	if !strings.Contains(got, "wind machines: they win 1.5 C, enough") || !strings.Contains(got, "sprinklers at") {
+		t.Fatal(got)
+	}
+	got = strings.Join(frost.Advice(bb, -6, 2, 1), "; ")
+	if !strings.Contains(got, "fall short") {
+		t.Fatal(got)
+	}
+	got = strings.Join(frost.Advice(bb, -5, 0.5, 5), "; ")
+	if strings.Contains(got, "wind machines") || !strings.Contains(got, "not sprinklers") {
+		t.Fatal(got)
+	}
+}

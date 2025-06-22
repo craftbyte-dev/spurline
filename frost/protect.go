@@ -71,3 +71,65 @@ func Sprinkle(area, rate, hours float64) (Sprinkling, error) {
 	// a millimetre over a square metre is a litre
 	return Sprinkling{Rate: rate, Flow: rate * area / 60, Water: rate * area * hours / 1000}, nil
 }
+
+// A wind machine draws down the warmer air an inversion holds above the vines on a still,
+// clear night. It gains about half the inversion's strength, the warmth at ten metres over
+// that at the buds, over the four or five hectares it reaches, and nothing on a windy or
+// cloudy night, when there is no inversion to draw on.
+const (
+	MachineReach   = 45000.0 // m2 one machine protects
+	MachineFuel    = 11.0    // L of diesel a machine burns an hour
+	MachineMaxWind = 2.5     // m/s past which the inversion breaks up
+	MinInversion   = 1.0     // C of inversion worth running for
+	InversionShare = 0.5     // the share of the inversion a machine wins back
+)
+
+// Machines is what wind machines do for a block on a night.
+type Machines struct {
+	Count int
+	Gain  float64 // C won at the buds
+	Fuel  float64 // L over the night
+	Works bool
+	Why   string
+}
+
+// WindMachines works out the machines a block of the given area needs and what they gain on
+// a night with an inversion of the given strength, C, and wind, m/s, run for some hours.
+func WindMachines(area, inversion, wind, hours float64) (Machines, error) {
+	if area <= 0 || hours <= 0 || hours > 16 || inversion < -10 || inversion > 15 || wind < 0 {
+		return Machines{}, fmt.Errorf("machines over %g m2 for %g hours, an inversion of %g C and a wind of %g m/s", area, hours, inversion, wind)
+	}
+	m := Machines{Count: int(math.Ceil(area / MachineReach))}
+	m.Fuel = float64(m.Count) * MachineFuel * hours
+	switch {
+	case wind > MachineMaxWind:
+		m.Why = fmt.Sprintf("a wind of %.1f m/s already mixes the air; there is no inversion to draw down", wind)
+	case inversion < MinInversion:
+		m.Why = fmt.Sprintf("an inversion of %.1f C holds too little warmth overhead", inversion)
+	default:
+		m.Gain, m.Works = inversion*InversionShare, true
+	}
+	return m, nil
+}
+
+// Advice says which means of protection hold buds at a stage above their ten percent point
+// on a night with the given low, inversion and wind.
+func Advice(s Stage, low, inversion, wind float64) []string {
+	var out []string
+	if low >= s.Ten {
+		return []string{fmt.Sprintf("no protection needed: %.1f C is above the %.1f C that harms buds at %s", low, s.Ten, s.Name)}
+	}
+	if wind <= MachineMaxWind && inversion >= MinInversion {
+		if low+inversion*InversionShare >= s.Ten {
+			out = append(out, fmt.Sprintf("wind machines: they win %.1f C, enough", inversion*InversionShare))
+		} else {
+			out = append(out, fmt.Sprintf("wind machines alone fall short: %.1f C won of the %.1f C needed", inversion*InversionShare, s.Ten-low))
+		}
+	}
+	if r, err := SprinklerRate(low, wind); err == nil {
+		out = append(out, fmt.Sprintf("overhead sprinklers at %.1f mm an hour, started before the wet bulb reaches the danger point", r))
+	} else {
+		out = append(out, "not sprinklers: "+err.Error())
+	}
+	return out
+}
