@@ -105,7 +105,10 @@ can take. Stones hold none, so a gravelly soil holds less in each metre by their
 		`A bud's hardiness falls as it opens: from many degrees of frost dormant to barely one at
 flowering. Each stage has the temperature that kills a tenth of buds and the one that kills nine
 tenths. Sprinklers protect by the heat water gives up as it freezes, but evaporation first cools
-the buds toward the wet bulb, so start them while the wet bulb is still above the danger point.`},
+the buds toward the wet bulb, so start them while the wet bulb is still above the danger point.
+The colder and windier the night, the faster they must lay water down, from 2.5 mm an hour on a
+calm night of -2 C to over 7 near -7 C in a breeze. Wind machines draw down the warm air an
+inversion holds overhead and win back about half of it, on still clear nights only.`},
 	{"sprayer", "calibrating a sprayer",
 		`Litres a hectare are the sprayer's output a minute, 600 times over, divided by the speed in
 km/h and the swath in metres. Nozzle flow goes with the root of pressure, so twice the flow takes

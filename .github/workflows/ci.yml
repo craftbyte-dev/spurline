@@ -148,6 +148,8 @@ jobs:
           expect 0 ./spurline stages --variety "Shiraz,Grenache" --latitude -34.6 examples/tarrawin-2024.csv
           expect 3 ./spurline frost --stage "first leaf" --from 2024-03-15 --to 2024-05-15 examples/carrow-hill-2024.csv
           expect 0 ./spurline frost --stage budburst --low -2.5C --dew -7C
+          expect 3 ./spurline protect --stage budburst --low -4C --inversion 3C --wind 1m/s --area 2.05ha --hours 7
+          expect 0 ./spurline protect --stage "first swell" --low -4C --block B2 --record examples/carrow-hill.json
           expect 0 ./spurline irrigate --latitude 45.2 --rows 2.4m --vines 1.2m --height 1.1m --width 0.45m --from 2024-07-15 --to 2024-07-21 --deficit 70% examples/carrow-hill-2024.csv
           expect 0 ./spurline balance --latitude 45.2 --rows 2.4m --vines 1.2m --height 1.1m --width 0.45m --soil "silt loam" --trigger 55% --refill 30% --weekly examples/carrow-hill-2024.csv
           expect 0 ./spurline replant --block B3 --record examples/carrow-hill.json examples/carrow-b3-count.csv
