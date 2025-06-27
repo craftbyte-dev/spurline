@@ -48,6 +48,12 @@ only after the season ends is too late for the site in a year like the one recor
 so stocks the soil rules out are struck first, then those without defence against phylloxera or
 nematodes where they are present, and those that will not take the salt. The rest are scored for
 the vigour the soil wants, drought, wet ground and salt, with a point off for lime near the limit.`},
+	{"labour", "the work of a vineyard year",
+		`Hours a hectare for each task follow surveys of cool climate vineyards on a vertically shoot
+positioned, cane pruned trellis, scaled for other systems: a sprawling high wire takes a third of
+the pruning and no shoot positioning, a lyre or Geneva double curtain more of both. Machines cut
+pruning to a third, leaf plucking and harvest to a few hours. Harvest is usually the busiest month
+and sets the crew, at a worker's eight hours a day and twenty one days a month.`},
 	{"layout", "rows, vines and posts in a block",
 		`Rows end a headland short of the block's edge, the room a tractor needs to turn, and the
 first vine stands a little in from the end post. A block given by its corners has each row line
