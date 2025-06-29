@@ -1,0 +1,22 @@
+{
+  "currency": "USD",
+  "items": {
+    "grafted vines": 4.60,
+    "stakes": 0.55,
+    "end posts": 18.00,
+    "line posts": 7.50,
+    "earth anchors": 14.00,
+    "trellis wire": 0.21,
+    "wire tensioners": 1.80,
+    "wire clips": 0.12,
+    "vine guards": 0.65,
+    "drip line": 0.38,
+    "drippers": 0.22
+  },
+  "per_ha": {
+    "ripping and cultivation": 1200,
+    "planting": 2400,
+    "trellis building": 5200
+  },
+  "wage": 24.50
+}
