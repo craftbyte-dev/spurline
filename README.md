@@ -22,7 +22,7 @@ Go 1.23 or later. `spurline completion bash`, `zsh` or `fish` writes a completio
 
 | group | commands |
 |---|---|
-| planting | `varieties` `rootstocks` `soil` `layout` `rows` `trellis` `bill` |
+| planting | `varieties` `rootstocks` `soil` `layout` `rows` `trellis` `bill` `budget` |
 | the season | `climate` `compare` `stages` `frost` `protect` `irrigate` `balance` |
 | the vines | `replant` `prune` `canopy` `quadrat` `petiole` `feed` `sample` `estimate` `ripeness` |
 | spraying | `mildew` `calibrate` `dose` `sprays` |
