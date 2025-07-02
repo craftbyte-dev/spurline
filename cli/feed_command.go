@@ -128,7 +128,7 @@ func feedCommand(e env, args []string) error {
 		if n.Factor != 1 {
 			call = "times " + number(n.Factor, 1)
 		}
-		cells := []string{n.Nutrient, perHa(sys, n.Removed), call, perHa(sys, n.Apply), p.Name + " " + p.Label, perHa(sys, dose)}
+		cells := []string{n.Nutrient, sys.MassRate(n.Removed, 1), call, sys.MassRate(n.Apply, 1), p.Name + " " + p.Label, sys.MassRate(dose, 1)}
 		if area > 0 {
 			cells = append(cells, sys.Write(dose*area/1e4, units.Mass, 0))
 		}
@@ -137,12 +137,4 @@ func feedCommand(e env, args []string) error {
 	t.flush()
 	fmt.Fprintln(e.stdout, "\nSplit nitrogen between budburst and bloom; potash and magnesium can go on after harvest.")
 	return nil
-}
-
-// perHa writes kg a hectare, or pounds an acre in US units.
-func perHa(sys units.System, kg float64) string {
-	if sys.Name == "us" {
-		return number(kg/units.Pound*units.Acre/units.Hectare, 1) + " lb/acre"
-	}
-	return number(kg, 1) + " kg/ha"
 }

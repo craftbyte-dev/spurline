@@ -121,7 +121,7 @@ func climateCommand(e env, args []string) error {
 	t.row("season mean", sys.Write(ix.GST, units.Temperature, 1), ix.GSTClass)
 	t.row("frost days", fmt.Sprint(ix.Frosts), "")
 	t.row("days above "+hot, fmt.Sprint(ix.Hot), "")
-	t.row("rain", rainText(sys, ix.Rain), "")
+	t.row("rain", sys.Depth(ix.Rain, 0, 1), "")
 	t.flush()
 	fmt.Fprintf(e.stdout, "\nWinkler %s suits %s.\n", ix.Region.Name, ix.Region.Suits)
 	if ix.Complete < 1 {
@@ -149,7 +149,7 @@ func climateCommand(e env, args []string) error {
 				dd *= 9.0 / 5
 			}
 			mt.row(start.Format("Jan 2006"), sys.Write(lo/n, units.Temperature, 1), sys.Write(hi/n, units.Temperature, 1),
-				number(dd, 0), rainText(sys, climate.RainTotal(days)))
+				number(dd, 0), sys.Depth(climate.RainTotal(days), 0, 1))
 		}
 		mt.flush()
 	}
@@ -172,12 +172,4 @@ func heatChart(r climate.Record, name string, year int, from, to time.Time, m cl
 	}
 	title := fmt.Sprintf("%s: degree days above 10 C, %d", filepath.Base(name), year)
 	return svg.Season(title, "C days", dates, []svg.Series{{Name: "degree days, " + m.String(), Y: sums}}, nil, bands)
-}
-
-// rainText writes a depth of rain in mm, or inches in US units.
-func rainText(sys units.System, mm float64) string {
-	if sys.Name == "us" {
-		return number(mm/25.4, 1) + " in"
-	}
-	return number(mm, 0) + " mm"
 }

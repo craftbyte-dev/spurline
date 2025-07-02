@@ -116,9 +116,9 @@ func calibrateCommand(e env, args []string) error {
 	rate := s.Rate()
 	fmt.Fprintf(e.stdout, "%d nozzles of %s L/min at %s over %s:\n", s.Nozzles, number(s.Flow, 2),
 		sys.Write(s.Speed/3.6, units.Speed, 1), sys.Write(s.Swath, units.Length, 2))
-	fmt.Fprintf(e.stdout, "  rate   %s\n", rateText(sys, rate))
+	fmt.Fprintf(e.stdout, "  rate   %s\n", sys.SprayRate(rate))
 	if *target > 0 {
-		fmt.Fprintf(e.stdout, "\nFor %s:\n", rateText(sys, *target))
+		fmt.Fprintf(e.stdout, "\nFor %s:\n", sys.SprayRate(*target))
 		fmt.Fprintf(e.stdout, "  drive at %s with the same nozzles\n", sys.Write(s.SpeedFor(*target)/3.6, units.Speed, 1))
 		want := s.FlowFor(*target)
 		if nz.Code != "" {
@@ -159,12 +159,4 @@ func calibrateCommand(e env, args []string) error {
 		}
 	}
 	return nil
-}
-
-// rateText writes a spray rate in L/ha, or gallons an acre in US units.
-func rateText(sys units.System, perHa float64) string {
-	if sys.Name == "us" {
-		return number(perHa/units.USGallon*units.Acre/units.Hectare, 1) + " gal/acre"
-	}
-	return number(perHa, 0) + " L/ha"
 }

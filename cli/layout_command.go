@@ -152,7 +152,7 @@ func layoutCommand(e env, args []string) error {
 	}
 	t.row("row length in all", sys.Write(l.RowMetres, units.Length, 0))
 	t.row("vines", fmt.Sprint(l.Vines))
-	t.row("density", densityText(sys, l.Density()))
+	t.row("density", sys.Density(l.Density(), "vines"))
 	t.row("end posts", fmt.Sprint(l.EndPosts))
 	t.row("line posts", fmt.Sprint(l.LinePosts))
 	t.row("block", sys.Write(l.Gross, units.Area, 2))
@@ -181,15 +181,7 @@ func planDrawing(title string, l block.Layout, sys units.System) string {
 	}
 	notes := []string{
 		fmt.Sprintf("%d rows on a bearing of %s degrees", len(l.Rows), number(l.Bearing, 0)),
-		fmt.Sprintf("%d vines, %s", l.Vines, densityText(sys, l.Density())),
+		fmt.Sprintf("%d vines, %s", l.Vines, sys.Density(l.Density(), "vines")),
 	}
 	return svg.Plan(title, boundary, rows, notes)
-}
-
-// densityText writes vines a hectare, or an acre in US units.
-func densityText(sys units.System, perHa float64) string {
-	if sys.Name == "us" {
-		return number(perHa*units.Acre/units.Hectare, 0) + " vines an acre"
-	}
-	return number(perHa, 0) + " vines a hectare"
 }

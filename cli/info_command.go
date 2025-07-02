@@ -79,7 +79,7 @@ func infoCommand(e env, args []string) error {
 	}
 	t.row("blocks", fmt.Sprint(len(v.Blocks)))
 	t.row("planted", sys.Write(area*1e4, units.Area, 2))
-	t.row("vines", fmt.Sprintf("%d, %s", vines, densityText(sys, float64(vines)/area)))
+	t.row("vines", fmt.Sprintf("%d, %s", vines, sys.Density(float64(vines)/area, "vines")))
 	if oldest == newest {
 		t.row("planted in", fmt.Sprint(oldest))
 	} else {

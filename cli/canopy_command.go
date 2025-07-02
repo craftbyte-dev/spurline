@@ -101,9 +101,9 @@ func canopyCommand(e env, args []string) error {
 		t := newTable(e.stdout, "the canopy", "", "target")
 		t.row("leaf area", number(b.Leaf, 1)+" m2 a vine", "")
 		t.row("leaf to fruit", number(b.LeafPerKg, 2)+" m2 a kg", fmt.Sprintf("%g to %g", canopy.MinLeafKg, canopy.MaxLeafKg))
-		t.row("canopy surface", surfaceText(sys, b.Surface), "")
+		t.row("canopy surface", sys.SurfacePerArea(b.Surface), "")
 		t.row("surface to fruit", number(b.SurfacePerKg, 2)+" m2 a kg", fmt.Sprintf("%g to %g", canopy.MinSurfKg, canopy.MaxSurfKg))
-		t.row("shoots", shootsText(sys, b.ShootsPerMetre), fmt.Sprintf("%g to %g a metre", canopy.MinShoots, canopy.MaxShoots))
+		t.row("shoots", sys.CountPerLength(b.ShootsPerMetre), fmt.Sprintf("%g to %g a metre", canopy.MinShoots, canopy.MaxShoots))
 		t.row("height to alley", number(b.Shade, 2), "1 or less")
 		t.flush()
 		writeFindings(e, b.Findings, "The canopy is in balance with its crop.")
@@ -124,20 +124,6 @@ func writeFindings(e env, findings []string, clean string) {
 	for _, f := range findings {
 		fmt.Fprintf(e.stdout, "! %s\n", f)
 	}
-}
-
-func surfaceText(sys units.System, m2PerHa float64) string {
-	if sys.Name == "us" {
-		return number(m2PerHa/units.Foot/units.Foot*units.Acre/units.Hectare, 0) + " sq ft an acre"
-	}
-	return number(m2PerHa, 0) + " m2 a hectare"
-}
-
-func shootsText(sys units.System, perMetre float64) string {
-	if sys.Name == "us" {
-		return number(perMetre*units.Foot, 1) + " a foot"
-	}
-	return number(perMetre, 1) + " a metre"
 }
 
 func quadratCommand(e env, args []string) error {

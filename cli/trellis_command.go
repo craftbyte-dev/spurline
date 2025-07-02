@@ -159,7 +159,7 @@ func trellisCommand(e env, args []string) error {
 		if w.Count > 1 {
 			label = fmt.Sprintf("%s x%d", w.Name, w.Count)
 		}
-		t.row(label, sys.Write(w.Height, units.Length, 2), perMetre(sys, kg), sys.Write(work.Tension, units.Force, 0),
+		t.row(label, sys.Write(w.Height, units.Length, 2), sys.LoadPerLength(kg), sys.Write(work.Tension, units.Force, 0),
 			sys.ShortLength(work.Sag, 0), sys.Write(chill.Tension, units.Force, 0), number(worst, 1)+mark)
 		for i := 0; i < w.Count; i++ {
 			pulls = append(pulls, trellis.Pull{Height: w.Height, Tension: math.Max(work.Tension, chill.Tension)})
@@ -209,12 +209,4 @@ func trellisCommand(e env, args []string) error {
 		return errFindings
 	}
 	return nil
-}
-
-// perMetre writes a weight on each metre of wire, or each foot in US units.
-func perMetre(sys units.System, kg float64) string {
-	if sys.Name == "us" {
-		return number(kg/units.Pound*units.Foot, 2) + " lb/ft"
-	}
-	return number(kg, 2) + " kg/m"
 }

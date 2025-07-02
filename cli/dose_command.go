@@ -68,7 +68,7 @@ func doseCommand(e env, args []string) error {
 	}
 	t.row("of a full canopy", number(d.Share*100, 0)+"%")
 	t.row("dose", withUnit(d.Dose)+" a hectare, of the label's "+withUnit(amount))
-	t.row("water", rateText(sys, d.Water))
+	t.row("water", sys.SprayRate(d.Water))
 	t.flush()
 	if *area != "" {
 		a, err := units.Positive(*area, units.Area)

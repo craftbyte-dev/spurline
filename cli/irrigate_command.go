@@ -97,31 +97,20 @@ func irrigateCommand(e env, args []string) error {
 		sumRain += water.Effective(day.Rain)
 		sumGive += n.Given
 		sumVine += n.PerVine
-		t.row(day.Date.Format("2 Jan"), depth(sys, et0), number(n.Kc, 2), depth(sys, n.ETc), depth(sys, day.Rain),
-			depth(sys, n.Given), sys.Write(n.PerVine, units.Volume, 1), number(n.Hours, 1)+" h")
+		t.row(day.Date.Format("2 Jan"), sys.Depth(et0, 1, 2), number(n.Kc, 2), sys.Depth(n.ETc, 1, 2), sys.Depth(day.Rain, 1, 2),
+			sys.Depth(n.Given, 1, 2), sys.Write(n.PerVine, units.Volume, 1), number(n.Hours, 1)+" h")
 	}
 	t.flush()
 	net := math.Max(0, sumGive-sumRain)
 	perVine := net * rs * vs
 	hours := perVine / d.Efficiency / (d.Emitters * d.Flow)
 	fmt.Fprintf(e.stdout, "\nOver %s the vines used %s; rain gave %s the roots could use.\n", plural(len(days), "day"),
-		depth(sys, sumUse), depth(sys, sumRain))
+		sys.Depth(sumUse, 1, 2), sys.Depth(sumRain, 1, 2))
 	if net == 0 {
 		fmt.Fprintln(e.stdout, "The rain covered it: no irrigation is needed.")
 		return nil
 	}
-	fmt.Fprintf(e.stdout, "Give %s: %s a vine, %s of drip.\n", depth(sys, net), sys.Write(perVine, units.Volume, 1), number(hours, 1)+" hours")
+	fmt.Fprintf(e.stdout, "Give %s: %s a vine, %s of drip.\n", sys.Depth(net, 1, 2), sys.Write(perVine, units.Volume, 1), number(hours, 1)+" hours")
 	fmt.Fprintf(e.stdout, "Reference evapotranspiration by %s.\n", method)
 	return nil
-}
-
-// depth writes a depth of water in mm, or inches in US units.
-func depth(sys units.System, mm float64) string {
-	if math.IsNaN(mm) {
-		return "-"
-	}
-	if sys.Name == "us" {
-		return number(mm/25.4, 2) + " in"
-	}
-	return number(mm, 1) + " mm"
 }

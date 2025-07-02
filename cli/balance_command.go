@@ -127,12 +127,12 @@ func balanceCommand(e env, args []string) error {
 	}
 	first, last := b.Days[0].Date, b.Days[len(b.Days)-1].Date
 	fmt.Fprintf(e.stdout, "%s, %s to %s, a root zone holding %s, %s of it readily\n\n", name, first.Format("2 Jan"),
-		last.Format("2 Jan 2006"), depth(sys, b.Store), depth(sys, b.Readily))
+		last.Format("2 Jan 2006"), sys.Depth(b.Store, 1, 2), sys.Depth(b.Readily, 1, 2))
 	t := newTable(e.stdout, "the season", "")
-	t.row("rain the roots used", depth(sys, b.Rain))
-	t.row("irrigation", fmt.Sprintf("%s in %s, %s a vine", depth(sys, b.Irrigated), plural(b.Events, "watering"),
+	t.row("rain the roots used", sys.Depth(b.Rain, 1, 2))
+	t.row("irrigation", fmt.Sprintf("%s in %s, %s a vine", sys.Depth(b.Irrigated, 1, 2), plural(b.Events, "watering"),
 		sys.Write(b.Irrigated*rs*vs, units.Volume, 0)))
-	t.row("drained past the roots", depth(sys, b.Drained))
+	t.row("drained past the roots", sys.Depth(b.Drained, 1, 2))
 	t.row("days under stress", fmt.Sprint(b.StressDays))
 	t.row("least stress factor", number(b.Lowest, 2))
 	t.row("store used at the end", number(b.Days[len(b.Days)-1].Depletion/b.Store*100, 0)+"%")
@@ -151,7 +151,7 @@ func balanceCommand(e env, args []string) error {
 				irr += d.Irrigated
 				low = math.Min(low, d.Stress)
 			}
-			wt.row(b.Days[i].Date.Format("2 Jan"), depth(sys, et0), depth(sys, use), depth(sys, rain), depth(sys, irr),
+			wt.row(b.Days[i].Date.Format("2 Jan"), sys.Depth(et0, 1, 2), sys.Depth(use, 1, 2), sys.Depth(rain, 1, 2), sys.Depth(irr, 1, 2),
 				number(b.Days[j-1].Depletion/b.Store*100, 0)+"%", number(low, 2))
 		}
 		wt.flush()

@@ -98,7 +98,7 @@ func soilCommand(e env, args []string) error {
 	} else {
 		t.row("available water", number(w.Available, 0)+" mm a metre")
 	}
-	t.row("in the root zone", depth(sys, store)+" over "+sys.Write(depthM, units.Length, 1))
+	t.row("in the root zone", sys.Depth(store, 1, 2)+" over "+sys.Write(depthM, units.Length, 1))
 	t.flush()
 	if len(choices) > 0 {
 		var names []string
