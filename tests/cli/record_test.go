@@ -70,3 +70,36 @@ func TestRecordMistakes(t *testing.T) {
 		}
 	}
 }
+
+func TestRecordAnEstimateAndAHarvest(t *testing.T) {
+	path := recordCopy(t, record)
+	r := run("record", "estimate", "--block", "B5", "--date", "2025-08-05", "--tonnes", "7.6", path)
+	code(t, r, cli.OK)
+	contains(t, r, "Recorded an estimate of 7.6 t on block B5 on 5 August 2025.")
+	r = run("record", "harvest", "--block", "B5", "--date", "2025-09-24", "--tonnes", "7.2", "--brix", "22.6", "--acid", "6.5",
+		"--ph", "3.35", "--buyer", "Ashgrove Cellars", path)
+	code(t, r, cli.OK)
+	contains(t, r, "Recorded a pick of 7.2 t on block B5 on 24 September 2025.")
+	r = run("yields", "--block", "B5", path)
+	contains(t, r, "B5     2025  7.2 t   8.8 t/ha   7.6 t     95%           22.6")
+	for _, c := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"record", "estimate", "--block", "B5", "--date", "2025-08-05", path}, "--tonnes"},
+		{[]string{"record", "harvest", "--block", "B5", "--date", "2025-08-05", path}, "--tonnes"},
+	} {
+		if r := run(c.args...); r.code != cli.Usage || !strings.Contains(r.err, c.want) {
+			t.Fatalf("%v: got %d %q", c.args, r.code, r.err)
+		}
+	}
+	if r := run("record", "estimate", "--block", "B9", "--date", "2025-08-05", "--tonnes", "1", path); r.code != cli.Failed {
+		t.Fatal("no block B9")
+	}
+	if r := run("record", "harvest", "--block", "B9", "--date", "2025-08-05", "--tonnes", "1", path); r.code != cli.Failed {
+		t.Fatal("no block B9")
+	}
+	if r := run("record", "harvest", "--block", "B5", "--date", "2025-08-05", "--tonnes", "1", "--brix", "60", path); r.code != cli.Failed {
+		t.Fatal("a Brix of 60 does not hold together")
+	}
+}

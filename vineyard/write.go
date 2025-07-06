@@ -46,3 +46,27 @@ func (v *Vineyard) AddSpray(id string, s Spray) error {
 	sort.SliceStable(b.Sprays, func(x, y int) bool { return b.Sprays[x].Date.Before(b.Sprays[y].Date.Time) })
 	return v.Check()
 }
+
+// AddEstimate adds a crop estimate to a block, in date order, and checks the record.
+func (v *Vineyard) AddEstimate(id string, e Estimate) error {
+	i, err := v.blockAt(id)
+	if err != nil {
+		return err
+	}
+	b := &v.Blocks[i]
+	b.Estimates = append(b.Estimates, e)
+	sort.SliceStable(b.Estimates, func(x, y int) bool { return b.Estimates[x].Date.Before(b.Estimates[y].Date.Time) })
+	return v.Check()
+}
+
+// AddHarvest adds a pick to a block, in date order, and checks the record.
+func (v *Vineyard) AddHarvest(id string, h Harvest) error {
+	i, err := v.blockAt(id)
+	if err != nil {
+		return err
+	}
+	b := &v.Blocks[i]
+	b.Harvests = append(b.Harvests, h)
+	sort.SliceStable(b.Harvests, func(x, y int) bool { return b.Harvests[x].Date.Before(b.Harvests[y].Date.Time) })
+	return v.Check()
+}

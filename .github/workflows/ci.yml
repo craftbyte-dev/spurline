@@ -208,3 +208,11 @@ jobs:
           ./spurline completion zsh > _spurline
           ./spurline completion fish > spurline.fish
           python3 -c "import json; json.load(open('vineyard.schema.json'))"
+      - name: the record takes a season's work
+        run: |
+          cp examples/carrow-hill.json season.json
+          ./spurline record estimate --block B5 --date 2025-08-05 --tonnes 7.6 season.json
+          ./spurline record spray --block B5 --date 2025-08-20 --product Boscalid --rate 1.2 season.json
+          ./spurline record harvest --block B5 --date 2025-09-24 --tonnes 7.2 --brix 22.6 --buyer "Ashgrove Cellars" season.json
+          ./spurline lint season.json
+          ./spurline yields --block B5 season.json
