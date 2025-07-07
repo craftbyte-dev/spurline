@@ -27,7 +27,7 @@ Go 1.23 or later. `spurline completion bash`, `zsh` or `fish` writes a completio
 | the vines | `replant` `prune` `canopy` `quadrat` `petiole` `feed` `sample` `estimate` `ripeness` |
 | spraying | `mildew` `calibrate` `dose` `sprays` |
 | the winery | `pick` `crush` `must` `adjust` |
-| the record | `info` `list` `history` `record` `lint` `yields` `labour` `map` `report` |
+| the record | `info` `list` `history` `record` `lint` `yields` `outlook` `labour` `map` `report` |
 | files and help | `new` `schema` `explain` `completion` |
 
 `spurline help <command>` shows a command's options and an example, and

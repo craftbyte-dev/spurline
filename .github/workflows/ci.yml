@@ -119,6 +119,8 @@ jobs:
           ./spurline info examples/carrow-hill.json
           ./spurline list --sort yield examples/carrow-hill.json
           ./spurline yields examples/carrow-hill.json
+          ./spurline outlook examples/carrow-hill.json
+          ./spurline outlook examples/tarrawin.json
           ./spurline labour --machine harvest,pruning examples/carrow-hill.json
           ./spurline labour --system lyre --area "4 acres" --skip "crop thinning" --units us
           ./spurline history --block B2 --from 2024-01-01 examples/carrow-hill.json

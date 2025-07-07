@@ -16,7 +16,7 @@ var groups = []struct {
 	{"the vines", []string{"replant", "prune", "canopy", "quadrat", "petiole", "feed", "sample", "estimate", "ripeness"}},
 	{"spraying", []string{"mildew", "calibrate", "dose", "sprays"}},
 	{"the winery", []string{"pick", "crush", "must", "adjust"}},
-	{"the record", []string{"info", "list", "history", "record", "lint", "yields", "labour", "map", "report"}},
+	{"the record", []string{"info", "list", "history", "record", "lint", "yields", "outlook", "labour", "map", "report"}},
 	{"files and help", []string{"new", "schema", "explain", "completion"}},
 }
 
@@ -67,7 +67,7 @@ var seeAlso = map[string]string{
 	"irrigate": "water", "balance": "balance", "prune": "pruning", "replant": "replanting", "canopy": "canopy", "quadrat": "quadrat",
 	"sample": "estimate", "estimate": "estimate", "ripeness": "ripeness", "mildew": "mildew", "calibrate": "sprayer",
 	"dose": "dose", "sprays": "intervals", "must": "must", "petiole": "nutrition", "feed": "nutrition", "adjust": "corrections", "pick": "harvest", "crush": "harvest", "info": "lint", "list": "lint",
-	"lint": "lint", "history": "intervals", "record": "intervals", "yields": "estimate", "labour": "labour", "report": "lint",
+	"lint": "lint", "history": "intervals", "record": "intervals", "yields": "estimate", "labour": "labour", "outlook": "phenology", "report": "lint",
 }
 
 // SeeAlso is the explain topic behind each command, so tests can hold every one to a real
