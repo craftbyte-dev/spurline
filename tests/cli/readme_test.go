@@ -103,3 +103,43 @@ func TestSplitArgs(t *testing.T) {
 		t.Fatalf("got %q", got)
 	}
 }
+
+func TestReadmeTableIsTheHelpTable(t *testing.T) {
+	r := run("help", "--markdown")
+	code(t, r, cli.OK)
+	if !strings.HasPrefix(r.out, "| group | commands |\n|---|---|\n| planting | `varieties`") {
+		t.Fatalf("got %q", r.out)
+	}
+	b, err := os.ReadFile("../../README.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(strings.ReplaceAll(string(b), "\r\n", "\n"), r.out) {
+		t.Fatalf("the README's table is not the one help --markdown writes:\n%s", r.out)
+	}
+	for _, n := range cli.Commands() {
+		if !strings.Contains(r.out, "`"+n+"`") {
+			t.Fatalf("%s is not in the table", n)
+		}
+	}
+}
+
+func TestTheLongReferenceCoversEveryCommand(t *testing.T) {
+	r := run("help", "--markdown", "--long")
+	code(t, r, cli.OK)
+	for _, n := range cli.Commands() {
+		if !strings.Contains(r.out, "\n### "+n+"\n") {
+			t.Fatalf("no section for %s", n)
+		}
+	}
+	for _, want := range []string{"## planting", "Lay out a block's rows, vines and posts.", "| `--headland` | 6m | turning room",
+		"For example:", "See `spurline explain layout`.", "| `--json` | - | write the layout as JSON |"} {
+		if !strings.Contains(r.out, want) {
+			t.Fatalf("lacks %q", want)
+		}
+	}
+	short := run("help", "--markdown", "--short")
+	if strings.Contains(short.out, "###") {
+		t.Fatal("only --long writes the reference")
+	}
+}

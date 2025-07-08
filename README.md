@@ -65,6 +65,22 @@ From 30 vines, a mean of 34.1 bunches a vine, and twice the lag phase weight of 
   vines bearing  7996
 ```
 
+In what order will the blocks ripen, by this year's weather?
+
+```
+$ spurline outlook examples/carrow-hill.json
+Carrow Hill, the 2024 season, from examples/carrow-hill-2024.csv
+
+  block  variety     budburst  flowering  veraison  ripe
+  B2     Pinot noir  12 Apr    14 Jun     23 Aug    10 Oct
+  B3     Pinot noir  12 Apr    14 Jun     23 Aug    10 Oct
+  B5     Pinot gris  12 Apr    14 Jun     25 Aug    10 Oct
+  B1     Chardonnay  12 Apr    14 Jun     26 Aug    15 Oct
+  B4     Riesling    21 Apr    16 Jun     29 Aug    21 Oct
+
+Pick in the order B2, B3, B5, B1, B4.
+```
+
 Is the record in order? Tarrawin keeps one fault on purpose.
 
 ```
@@ -84,6 +100,8 @@ resistance group, pre harvest interval and re entry time. `spurline new` starts 
 `spurline schema` writes its JSON Schema for editors.
 
 ## Units
+
+`spurline help --markdown` writes the table of commands above.
 
 Every quantity is written with its unit: `2.4m`, `8ft`, `1.5ha`, `3acres`, `12t/ha`,
 `5tons/acre`, `27C`, `80F`. A bare `ton` is refused, since a short ton and a tonne differ by

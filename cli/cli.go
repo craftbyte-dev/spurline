@@ -122,6 +122,13 @@ func help(e env, rest []string) int {
 		fmt.Fprint(e.stdout, overview())
 		return OK
 	}
+	if rest[0] == "--markdown" {
+		fmt.Fprint(e.stdout, markdownTable())
+		if len(rest) > 1 && rest[1] == "--long" {
+			fmt.Fprint(e.stdout, markdownReference())
+		}
+		return OK
+	}
 	if rest[0] == "--all" || rest[0] == "all" {
 		// every command's summary, usage and example in one page, group by group
 		for _, g := range groups {
@@ -163,6 +170,55 @@ func help(e env, rest []string) int {
 		}
 	}
 	return OK
+}
+
+// markdownTable is the commands by group as a Markdown table, the one the README shows.
+func markdownTable() string {
+	var b strings.Builder
+	b.WriteString("| group | commands |\n|---|---|\n")
+	for _, g := range groups {
+		var cells []string
+		for _, n := range g.commands {
+			if _, ok := commands[n]; ok {
+				cells = append(cells, "`"+n+"`")
+			}
+		}
+		fmt.Fprintf(&b, "| %s | %s |\n", g.name, strings.Join(cells, " "))
+	}
+	return b.String()
+}
+
+// markdownReference is every command's summary, usage, example and options in Markdown,
+// group by group, for a manual.
+func markdownReference() string {
+	var b strings.Builder
+	for _, g := range groups {
+		fmt.Fprintf(&b, "\n## %s\n", g.name)
+		for _, n := range g.commands {
+			c, ok := commands[n]
+			if !ok {
+				continue
+			}
+			fmt.Fprintf(&b, "\n### %s\n\n%s.\n\n```\n%s\n```\n", n, strings.ToUpper(c.summary[:1])+c.summary[1:], c.usage)
+			if ex, ok := examples[n]; ok {
+				fmt.Fprintf(&b, "\nFor example:\n\n```\n%s\n```\n", ex)
+			}
+			if opts := optionsOf(n); len(opts) > 0 {
+				b.WriteString("\n| option | default | meaning |\n|---|---|---|\n")
+				for _, f := range opts {
+					def := f.DefValue
+					if def == "" || def == "false" {
+						def = "-"
+					}
+					fmt.Fprintf(&b, "| `--%s` | %s | %s |\n", f.Name, strings.ReplaceAll(def, "|", "/"), strings.ReplaceAll(f.Usage, "|", "/"))
+				}
+			}
+			if topic, ok := seeAlso[n]; ok {
+				fmt.Fprintf(&b, "\nSee `spurline explain %s`.\n", topic)
+			}
+		}
+	}
+	return b.String()
 }
 
 // defined keeps the last flag set each command made, so help can list a command's
