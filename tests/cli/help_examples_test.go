@@ -12,7 +12,7 @@ import (
 
 // copyExamples copies the examples folder into a fresh directory, so examples that write
 // files leave the repository alone.
-func copyExamples(t *testing.T) string {
+func copyExamples(t testing.TB) string {
 	t.Helper()
 	dir := t.TempDir()
 	dst := filepath.Join(dir, "examples")

@@ -97,6 +97,8 @@ jobs:
         run: go test ./tests/ripeness -run '^$' -fuzz '^FuzzRead$' -fuzztime 30s
       - name: block corners
         run: go test ./tests/block -run '^$' -fuzz '^FuzzLay$' -fuzztime 30s
+      - name: the command line
+        run: go test ./tests/cli -run '^$' -fuzz '^FuzzRun$' -fuzztime 60s
 
   examples:
     name: examples through the command line

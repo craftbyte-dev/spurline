@@ -2,4 +2,4 @@
 package version
 
 // Number is the release, bumped with each entry in the changelog.
-const Number = "0.2.0"
+const Number = "0.3.0"
